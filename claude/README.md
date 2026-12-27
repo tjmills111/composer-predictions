@@ -26,10 +26,10 @@ For a manual install, verify the checksum, extract to a fresh folder and run `cl
 Check `claude --version` first. Review the [code](https://github.com/tjmills111/composer-predictions/blob/claude-v42.3.0/claude/hooks/register.mjs). Only load a plugin you trust. Run this in a terminal in a trusted folder, outside Claude Code.
 
 ```sh
-claude --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip
+claude --permission-mode default --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip
 ```
 
-This downloads the plugin from GitHub at launch. If the download is blocked, verify the [plugin ZIP](https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip) against SHA256SUMS.txt on the release page, then point `claude --plugin-dir` at the local ZIP. Do not load the plugin twice.
+This downloads the plugin from GitHub at launch and requests standard permission prompts for this session. Leave your saved defaults alone. If Claude offers to change your permission mode, press Esc to dismiss that offer. If the download is blocked, verify the [plugin ZIP](https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip) against SHA256SUMS.txt on the release page, then point `claude --plugin-dir` at the local ZIP. Do not load the plugin twice.
 
 1. Ask “What is a good first test for a checkout double click bug?” and wait with the prompt empty.
 2. Look for `[ComposerPredictions.com draft]`. Press **Tab**, change a word and clear the text without submitting. A built-in prediction has no label.

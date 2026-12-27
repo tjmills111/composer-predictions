@@ -92,8 +92,8 @@
 <p>When you send a marked draft, the plugin adds a short reminder to Claude’s context. It asks Claude to follow your corrections and check claims that appear only in suggested text. Your message stays unchanged. The reminder uses context tokens without another model call. Removing the labels skips it. Review important claims yourself.</p>
 <p>Tested in the Windows terminal. The Desktop preview was verified in v42.2.0. The new reminder still needs a Desktop check. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.3.0/claude">See details and limitations</a></p></details>
 <details id="terminal"><summary>How do I try one session in the terminal?</summary>
-<p>Check <code>claude --version</code>. Tested on Windows with 2.1.332 and 2.1.358. Review the plugin before running this command outside Claude. Extra model usage applies.</p>
-<pre id="commandText">claude --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip</pre>
+<p>Check <code>claude --version</code>. Tested on Windows with 2.1.332 and 2.1.358. Review the plugin before running this command outside Claude. It requests standard permissions for this session. If Claude offers to change your default permission mode, press Esc. Extra model usage applies.</p>
+<pre id="commandText">claude --permission-mode default --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip</pre>
 <button class="outline" data-copy="commandText" hidden><svg><use href="#copy"/></svg>Copy terminal command</button>
 <p>Ask a question. Press Tab to edit the labeled preview. Start plain <code>claude</code> next time to go back. To keep it enabled, use the <a href="#install">setup message</a> instead. Avoid loading two copies.</p></details>
 <details id="chat"><summary>What works in Claude Chat and Cowork?</summary>

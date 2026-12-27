@@ -17,6 +17,7 @@ test('Claude page, commands and release files agree', () => {
     assert.ok(guide.includes(text));
     assert.ok(page.includes('data-copy="' + id + '"'));
   }
+  assert.ok(page.includes('<pre id="commandText">claude --permission-mode default --plugin-url https://github.com/'));
   assert.match(page, /For Desktop Local, use its bundled executable/);
   assert.match(page, /Verify the installed files against the extracted package/);
   for (const text of [guide, page]) {
