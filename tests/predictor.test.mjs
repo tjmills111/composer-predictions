@@ -33,6 +33,19 @@ test('site, installer, release URLs and both instruction sets agree',()=>{
   assert.ok(readme.includes(html.match(/<pre id="skillText">(.+?)<\/pre>/)[1]));
   assert.ok(guide.includes(html.match(/<pre id="autoText">(.+?)<\/pre>/)[1]));
 });
+test('automatic setup comes first and the raw prompt is readable without a download',()=>{
+  const html=source('docs/index.html'), readme=source('README.md');
+  const setup=html.match(/<pre id="autoText">(.+?)<\/pre>/)[1];
+  const version=source('windows/Manage.ps1').match(/app\.Version -ne '([\d.]+)'/)[1];
+  assert.ok(readme.includes(setup));
+  assert.ok(setup.includes(version));
+  assert.match(setup,/Plan mode off/);
+  assert.match(html,/data-copy="autoText"[\s\S]*data-copy="skillText"/);
+  assert.match(readme,/## Automatic drafts on Windows[\s\S]*## Install the skill/);
+  assert.match(html,/<nav[^>]*>[\s\S]*href="prompt.txt"[\s\S]*data-copy="raw"[\s\S]*<\/nav>/);
+  assert.doesNotMatch(html,/\sdownload[=>\s]|<textarea|data-example=/i);
+  assert.ok(html.includes(makeProfile().prompts['04'].markers[0].close));
+});
 test('one v42 source for the site, skill and Windows app',()=>{
   assert.equal(readFileSync(new URL('../docs/prompt.txt',import.meta.url),'utf8'),body);
   const p=makeProfile().prompts['04'];

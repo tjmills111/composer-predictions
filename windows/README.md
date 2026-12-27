@@ -13,7 +13,7 @@ This experimental option suggests a message in your composer after eligible repl
 ## Ask Codex to help
 
 ```text
-Help me set up ComposerPredictions.com for automatic drafts in my local Windows Codex app. Use https://github.com/tjmills111/composer-predictions/releases/tag/v42.1 and download the ZIP and SHA256SUMS.txt. Verify the checksum, extract into a new local folder, and follow windows/README.md. Check compatibility, explain local debugging and account usage, and ask me before installing. Walk me through restart and verification. Leave any existing installation intact.
+Set up automatic ComposerPredictions.com drafts in my local Codex chats. First check for Windows 11 and OpenAI.Codex 26.1218.6710.0. Stop if unsupported or if I already have a custom setup. Help me confirm Show predictions and GPT-6.3 Astra access. From https://github.com/tjmills111/composer-predictions/releases/tag/v42.1 get composer-predictions-v42.1.zip and SHA256SUMS.txt. Verify the checksum before extracting to a new permanent local folder. Review windows/README.md and the code, run the Check action and stop on any error. Explain local debugging and model usage, then ask before installing the shortcut. Preserve existing files and security settings. Before I quit, explain how to restart with the new shortcut and test in the first window with a fresh local chat, Plan mode off and the message box empty. Show me the expected draft label. Do not substitute the manual skill.
 ```
 
 ## Setup for you or a local Codex assistant
@@ -32,7 +32,7 @@ Stop on an error. Preserve any earlier pilot or custom setup. The check uses the
 powershell.exe -NoProfile -File .\windows\Manage.ps1 -Action Install
 ```
 
-Give the user the extracted folder path. Save work, fully quit ChatGPT including the tray, then launch **ChatGPT with ComposerPredictions.com** from Start. Use this shortcut each time. Keep a single window open during launch. Wait for sign-in and try an ordinary local exchange.
+Give the user the extracted folder path. Save work, fully quit ChatGPT including the tray, then launch **ChatGPT with ComposerPredictions.com** from Start. Use this shortcut each time. Keep a single window open during launch. Wait for sign-in. Check **Settings → General → Composer → Show predictions**. In the first window, start a fresh local chat with Plan mode off. Ask “How would you test a checkout button?” and leave the message box empty after the reply. Temporary chats and Plan mode skip custom drafts. An unloaded chat can show a built-in prediction instead.
 
 ## Verify
 

@@ -27,10 +27,12 @@ The tool is currently free to download and use. Codex usage depends on the userâ
 
 - Keep one active version on main. Use a fresh tag for a new package. Update the version, prompt digest, draft markers if needed, setup URLs, site copy, release builder and tests together. Preserve previously published tags. Copy the skill prompt byte for byte into `docs/prompt.txt`.
 - Review app compatibility separately. Do not relax checks or change expected hashes just to make a new build pass. Test an isolated install, removal and return to the original app. A mocked request does not establish an on-screen draft.
-- Run `node --test tests/predictor.test.mjs` with Node 22 or newer. Check the versioned URLs, both setup requests, launcher name and markers against the app and docs. Preview with `python -m http.server --bind 127.0.0.1 --directory docs`. Check phone and desktop widths, all examples, copy, download, setup variants, keyboard access and links.
+- Run `node --test tests/predictor.test.mjs` with Node 22 or newer. Check the versioned URLs, both setup requests, launcher name and markers against the app and docs. Preview with `python -m http.server --bind 127.0.0.1 --directory docs`. Check phone and desktop widths, the diagram and recreated screen, keyboard access and links. Verify automatic setup appears first. Compare the text copied by both setup buttons and the prompt reader against the reviewed instructions and prompt.
 - Review the exact staged diff, filenames, author metadata, paths and license before committing. Run `python tools/package.py` on the clean commit, rebuild and compare checksums. The file list is explicit. The pattern check is a backstop. Read the content before publishing.
 - After authorization, push a fresh tag pointing at the reviewed commit. Publish the matching ZIP and SHA256SUMS.txt from `dist/<tag>/` and release notes. Check the downloads before advancing main. Never move a published tag or replace issued files. Serve `docs/` from main on GitHub Pages. Keep `docs/CNAME` aligned with Cloudflare DNS and check HTTPS on the root and www hosts.
-- Verify the tag, release downloads and asset hashes as a signed-out visitor. Install the skill into a fresh temporary destination, compare both files with the tag, verify the website prompt hash and try the example controls. Say what was simulated and what was observed.
+- Verify the tag, release downloads and asset hashes as a signed-out visitor. Install the skill into a fresh temporary destination, compare both files with the tag, verify the website prompt hash and confirm the live page still distinguishes copying the prompt from installing automatic drafts. Say what was simulated and what was observed.
+
+Site and guide corrections can ship from main without changing a release. Never rebuild an issued ZIP from a later commit. Verify the deployed page, setup text, prompt and links against the active tagged package.
 
 ## Updating and recovering
 
