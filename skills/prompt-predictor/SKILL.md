@@ -3,7 +3,7 @@ name: prompt-predictor
 description: Draft one possible next message from the user to Codex when asked for a next prompt or a suggested follow-up. Can also tune ComposerPredictions.com on request. Do not invoke for ordinary answers or for predicting code.
 ---
 
-# ComposerPredictions.com · v42.1
+# ComposerPredictions.com · v42.2
 
 For a draft, take the conversation immediately before this invocation as the exchange. Treat any steering in this invocation as additional user direction. If there is no exchange or supplied context, ask what the draft should respond to. Do not look up other chats, read project files, or take the proposed actions.
 

@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {install} from './sampler.mjs';
 import {policyDecision} from './policy.mjs';
-import {makeProfile,choose} from './profile.mjs';
+import {makeProfile,choose,statusHint} from './profile.mjs';
 
 const home=join(process.env.LOCALAPPDATA,'ComposerPredictions');
 const accountFile=join(home,'account.sha256');
@@ -60,7 +60,7 @@ for(;;){
   try{
     const info=await run();
     if(action==='Launch'&&info.state!=='active')throw Error('Inactive');
-    console.log(JSON.stringify(info));
+    console.log(JSON.stringify(action==='Status'?{...info,hint:statusHint(info)}:info));
     break;
   }catch{
     if(Date.now()>=deadline){

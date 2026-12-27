@@ -32,8 +32,10 @@ reader.onclose = () => {
 const feedback = {
   commandText: 'Command copied. Run it in a terminal outside Claude.',
   claudeText: 'Setup message copied. Paste it into Claude Code.',
-  replyText: 'Reply instruction copied. Paste it into a chat.',
   autoText: 'Setup message copied. Paste it into a local Codex chat.',
+  receiverText: 'Receiver note copied. Paste it into your chat or personal instructions.',
+  replyText: 'Reply instruction copied. Paste it into a chat to try it there.',
+  tuneText: 'Tuning request copied. Paste it into a chat to compare examples.',
   skillText: 'Manual skill setup copied. Paste it into Codex.',
   raw: 'Prompt copied. This alone won’t enable automatic drafts.'
 };

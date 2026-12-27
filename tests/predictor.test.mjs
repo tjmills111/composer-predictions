@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {webcrypto} from 'node:crypto';
 import {install} from '../windows/sampler.mjs';
-import {makeProfile,choose,digest} from '../windows/profile.mjs';
+import {makeProfile,choose,digest,statusHint} from '../windows/profile.mjs';
 import {policyDecision} from '../windows/policy.mjs';
 
 const body=readFileSync(new URL('../skills/prompt-predictor/prompt.txt',import.meta.url),'utf8');
@@ -32,6 +32,17 @@ test('site, installer, release URLs and both instruction sets agree',()=>{
   assert.ok(guide.includes('composer-predictions-'+version+'.zip'));
   assert.ok(readme.includes(html.match(/<pre id="skillText">(.+?)<\/pre>/)[1]));
   assert.ok(guide.includes(html.match(/<pre id="autoText">(.+?)<\/pre>/)[1]));
+});
+test('optional instructions stay identical on the site and in the first-use guide',()=>{
+  const html=source('docs/index.html'), guide=source('GUIDE.md'), script=source('docs/site.js');
+  for(const name of ['tuneText','receiverText','replyText']){
+    const text=html.split('<pre id="'+name+'">')[1].split('</pre>')[0];
+    assert.ok(text.length>100 && guide.includes(text));
+    assert.ok(html.includes('data-copy="'+name+'"') && script.includes(name+':'));
+  }
+  for(const m of makeProfile().prompts['04'].markers.slice(0,2)){
+    assert.ok(guide.includes(m.open) && guide.includes(m.close));
+  }
 });
 test('automatic setup comes first and the raw prompt is readable without a download',()=>{
   const html=source('docs/index.html'), readme=source('README.md');
@@ -127,6 +138,28 @@ test('disabled predictions, wrong accounts and unsupported threads do not sample
     const f=Object.assign(fixture(),attrs);
     await f.apply();await f.request();
     assert.equal(f.calls.length,0);
+  }
+});
+test('status separates generation, native fallback, skips and absence of a suggestion',async()=>{
+  for(const [attrs,last] of [
+    [{},'completed'],[{allow:false},'unavailable'],[{remote:false},'unavailable'],
+    [{thread:{modelProvider:'other'}},'unsupported_model'],[{account:'different'},'native_account'],
+    [{thread:{status:{type:'notLoaded'}}},'native_unloaded'],[{thread:{ephemeral:true}},'temporary'],
+    [{thread:{collaborationMode:{mode:'plan'}}},'plan_mode'],[{answer:null},'no_suggestion'],
+    [{answer:'   '},'no_suggestion'],[{answer:'No useful next message suggested.'},'no_suggestion'],
+    [{answer:'[ComposerPredictions.com draft] [End ComposerPredictions.com draft]'},'no_suggestion']
+  ]){
+    const f=Object.assign(fixture(),attrs);
+    await f.apply();
+    assert.match(statusHint(f.status()),/fresh local chat/);
+    await f.request();
+    const s=f.status();
+    assert.equal(s.last,last);
+    assert.equal(s.drafts,Number(last==='completed'));
+    assert.deepEqual(Object.keys(s).sort(),['drafts','last','revision','state']);
+    if(last==='completed')assert.match(statusHint(s),/Display is unverified/);
+    assert.doesNotMatch(statusHint(s),/No verified draft/);
+    assert.doesNotMatch(JSON.stringify(s),/different|conversation|app:\/\/|Try again|fixture/);
   }
 });
 test('switching accounts clears cached results, disabling clears session counts',async()=>{
