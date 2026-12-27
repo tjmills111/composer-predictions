@@ -17,6 +17,8 @@ test('Claude page, commands and release files agree', () => {
     assert.ok(guide.includes(text));
     assert.ok(page.includes('data-copy="' + id + '"'));
   }
+  assert.match(page, /For Desktop Local, use its bundled executable/);
+  assert.match(page, /Verify the installed files against the extracted package/);
   for (const text of [guide, page]) {
     assert.ok(text.includes('/releases/download/' + tag + '/prompt-predictor-' + tag + '.zip'));
     assert.ok(text.includes('/releases/download/' + tag + '/composer-predictions-' + tag + '.zip'));
