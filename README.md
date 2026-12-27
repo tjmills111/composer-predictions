@@ -2,7 +2,7 @@
 
 [See the example and copy setup](https://composerpredictions.com/) · [Read the v42 prompt](skills/prompt-predictor/prompt.txt) · [Release v42.2](https://github.com/tjmills111/composer-predictions/releases/tag/v42.2)
 
-**Using Claude?** [Try automatic drafts in Claude Desktop’s Code tab or the terminal](https://composerpredictions.com/claude/) · [Download the Claude plugin or chat skill](https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.2.0) · [Installation and removal](claude/README.md)
+**Using Claude?** [Try automatic drafts in Claude Desktop’s Code tab or the terminal](https://composerpredictions.com/claude/) · [Download the Claude plugin or chat skill](https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.3.0) · [Installation and removal](claude/README.md)
 
 [Personalize your drafts](https://composerpredictions.com/personalize/) · [How the interview works and what’s next](PERSONALIZATION.md)
 

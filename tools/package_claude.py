@@ -5,7 +5,7 @@ import zipfile
 
 from package import ROOT, git
 
-VERSION = "42.2.0"
+VERSION = "42.3.0"
 TAG = "claude-v" + VERSION
 PLUGIN = [".claude-plugin/plugin.json", "hooks/hooks.json", "hooks/register.mjs"]
 

@@ -30,7 +30,7 @@ test('Claude page, commands and release files agree', () => {
 
 function fixture() {
   const hooks = {}, tasks = [], shown = [], prompts = [];
-  register((event, ...args) => { hooks[event] = args.at(-1); });
+  register((event, ...args) => { hooks[event] = args.at(-1); return {catch(fn) {hooks[event + ':fallback'] = fn;}}; });
   const api = {
     session: {surfaces: async () => ['terminal'], id: async () => 'first'},
     model: {fork: async ({prompt}) => {
@@ -43,7 +43,7 @@ function fixture() {
   const fire = (event, extra = {}) => hooks[event](api,
     {text:'Review this', answer:'I checked.', reason:'answer', turnId:'t', ...extra}, e => e);
   const turn = (extra = {}) => { fire('turn.start', extra); fire('turn.complete', extra); };
-  return {api, tasks, shown, prompts, fire, turn};
+  return {api, tasks, shown, prompts, fire, turn, hooks};
 }
 
 test('one marked suggestion after the turn, using the shared v42 prompt', async () => {
@@ -135,4 +135,46 @@ test('a pending Desktop draft stays with its original view', async () => {
     await f.tasks.pop()();
     assert.deepEqual(f.shown, []);
   }
+});
+
+const marked = '[ComposerPredictions.com draft] Pick a test. [End ComposerPredictions.com draft]';
+const submitEvent = 'classic.UserPromptSubmit';
+
+test('submission keeps text, existing context and corrections separate without another model call', async () => {
+  const f = fixture();
+  for (const prompt of [marked, '  ' + marked + '\n', 'I changed my mind.\n' + marked, marked + '\nI confirmed it.']) {
+    const input = Object.freeze({prompt, source:'user'});
+    const prior = Object.freeze({additionalContext:Object.freeze(['previous']), sessionTitle:'retain'});
+    let calls = 0;
+    const out = await f.hooks[submitEvent](f.api, input, e => {
+      calls++;
+      assert.equal(e, input);
+      return prior;
+    });
+    assert.equal(calls, 1);
+    assert.equal(out.sessionTitle, prior.sessionTitle);
+    assert.equal(out.additionalContext.length, 2);
+    assert.equal(out.additionalContext[0], 'previous');
+    const note = out.additionalContext[1];
+    assert.match(note, prompt.trim() === marked ? /no separate user comment/ : /surrounding comments/);
+    assert.match(note, /delegated decisions/);
+    assert.doesNotMatch(note, /Pick a test|I confirmed it/);
+  }
+  assert.deepEqual([f.shown, f.prompts, f.tasks], [[], [], []]);
+});
+
+test('ignore ordinary, ambiguous, automated and blocked submissions', async () => {
+  const f = fixture();
+  for (const input of [{}, {prompt:'Plain text'}, {prompt:marked.split('Pick')[0]},
+    {prompt:marked.repeat(2)}, {prompt:marked.replace('Pick a test.', '  ')},
+    {prompt:'[End ComposerPredictions.com draft] [ComposerPredictions.com draft]'},
+    {prompt:marked, agent_id:'worker'}, {prompt:marked,source:'schedule_wakeup'}]) {
+    const prior = {};
+    assert.equal(await f.hooks[submitEvent](f.api, input, () => prior), prior);
+  }
+  for (const prior of [{block:'blocked'}, {preventContinuation:true}]) {
+    assert.equal(await f.hooks[submitEvent](f.api, {prompt:marked}, () => prior), prior);
+  }
+  const prior = {additionalContext:['retained']};
+  assert.equal(f.hooks[submitEvent + ':fallback'](f.api, {prompt:marked}, () => prior), prior);
 });

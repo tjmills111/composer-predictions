@@ -1,6 +1,6 @@
 {
   "name": "composer-predictions",
-  "version": "42.2.0",
+  "version": "42.3.0",
   "description": "Offer editable follow-ups in Claude Code on Desktop and in the terminal. Uses an extra model request after eligible replies.",
   "author": {"name": "ComposerPredictions.com"},
   "homepage": "https://composerpredictions.com/claude/",
