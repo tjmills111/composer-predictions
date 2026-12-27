@@ -1,0 +1,8 @@
+// Expected module hashes for the reviewed ChatGPT Windows build.
+export const bindings={
+  J3me:'366b93df968376c78cc0eeeb5f1b50c44f69a0539bde5b48dc2086effef7796d',
+  iQ1J:'31624008f361dc52597233f917ed81952cf5ef2b4933be0193c1cc4585dd612f',
+  nQsk:'b8316eb4934e86151ee86e30e7eff09239e03b64b74ec67ca6520026826d658c',
+  YT6X:'8c992935710c4a08ad6fd201a782b57303f6ed0ba5629a02ef63181f4ee6a479',
+  ZG9f:'ab75e602ab8a5fb7a0b515724515aa7a2c243679664a31512c1d71289a1b35b6'
+};
