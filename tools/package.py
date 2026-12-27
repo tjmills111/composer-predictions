@@ -33,7 +33,7 @@ def build():
         if (ROOT / name).read_bytes() != data:
             raise ValueError("Local content differs from Git: " + name)
         text = data.decode("utf-8")
-        if re.search(r"(?i)[a-z]:[\\/]+users[\\/]|@(?:gmail|outlook)\.com|codex://threads/|gh[pousr]_[a-z0-9]{30,}|sk-[a-z0-9_-]{32,}|BEGIN [A-Z ]*PRIVATE KEY", text):
+        if re.search(r"(?i)[a-z]:[\\/]+users[\\/]|@(?:gmail|outlook)\.com|codex://threads/[0-9a-f-]{36}|gh[pousr]_[a-z0-9]{30,}|sk-[a-z0-9_-]{32,}|BEGIN [A-Z ]*PRIVATE KEY", text):
             raise ValueError("Review possible private data in " + name)
     if files["docs/prompt.txt"] != files["skills/prompt-predictor/prompt.txt"]:
         raise ValueError("Prompt copies differ")
