@@ -4,6 +4,24 @@ import {bindings} from './bindings.mjs';
 
 export const digest = value => createHash('sha256').update(value).digest('hex');
 export const choose = () => '04';
+// Interpret only the last session event. No transcript, subject or identifiers.
+export function statusHint({state,last}){
+  if(state==='preference_off')return 'Check Show predictions in Settings > General > Composer.';
+  if(state!=='active')return 'Custom drafts are unavailable. Fully quit and open ChatGPT normally.';
+  switch(last){
+    case 'completed':return 'Generated. Check for the label in the message box and press Tab to edit. Display is unverified.';
+    case 'native_account':return 'Built-in suggestions only. Use the account that first enabled this shortcut.';
+    case 'native_unloaded':return 'Built-in suggestions only. Try a new message in a loaded local chat.';
+    case 'plan_mode':return 'Skipped Plan mode. Try an ordinary local chat.';
+    case 'temporary':return 'Skipped a temporary chat. Try a regular local chat.';
+    case 'unsupported_model':return 'Try a supported OpenAI model in a local Codex chat.';
+    case 'native_fallback':case 'unavailable':return 'Check account eligibility and Show predictions. Built-in suggestions may still appear.';
+    case 'no_suggestion':case 'skipped':return 'No draft for this reply. Continue normally.';
+    case 'requested':case 'timeout_retry':return 'A draft was requested. It can take time. You can keep typing.';
+    case null:return 'Loaded. Try a fresh local chat with Plan mode off and leave the message box empty.';
+    default:return 'No verified draft. Fully quit, open ChatGPT normally and check for a compatible release.';
+  }
+}
 const body = readFileSync(new URL('../skills/prompt-predictor/prompt.txt',import.meta.url),'utf8');
 const suffix = '\n\nReturn only JSON matching this schema: '+JSON.stringify({
   type:'object', properties:{suggestion:{type:['string','null']}},required:['suggestion'],additionalProperties:false

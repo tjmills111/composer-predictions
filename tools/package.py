@@ -6,13 +6,13 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "v42.1"
+VERSION = "v42.2"
 FILES = """
-.gitattributes .gitignore LICENSE README.md MAINTAINING.md
+.gitattributes .gitignore LICENSE README.md MAINTAINING.md GUIDE.md
 docs/.nojekyll docs/CNAME docs/index.html docs/mark.svg docs/prompt.txt
 docs/site.css docs/site.js docs/robots.txt docs/sitemap.xml
 skills/prompt-predictor/SKILL.md skills/prompt-predictor/prompt.txt
-tests/predictor.test.mjs tools/package.py windows/Activate.ps1 windows/Manage.ps1
+tests/predictor.test.mjs tools/package.py tools/check_build.py windows/Activate.ps1 windows/Manage.ps1
 windows/README.md windows/bindings.mjs windows/policy.mjs windows/profile.mjs
 windows/sampler.mjs windows/session.mjs
 """.split()

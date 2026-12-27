@@ -36,11 +36,22 @@ try {
   }
   if([Environment]::OSVersion.Version.Build -lt 22000){throw 'Windows 11 required.'}
   $app=Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version -Descending | Select-Object -First 1
-  if(!$app -or [string]$app.Version -ne '26.1218.6710.0'){throw 'This release supports ChatGPT 26.1218.6710.0 only. Use the skill instead.'}
+  if(!$app){throw 'ChatGPT desktop not found. Open Codex in the Windows app to use inline drafts.'}
+  if($app.PackageFamilyName -cne 'OpenAI.Codex_2p2nqsd0c76g0' -or $app.Architecture -ne 'X64' -or
+      $app.SignatureKind -ne 'Store' -or $app.IsDevelopmentMode){
+    throw 'Unrecognized package or architecture. Use normal ChatGPT and check ComposerPredictions.com for supported builds.'
+  }
+  if([string]$app.Version -ne '26.1218.6710.0'){
+    throw "This release covers ChatGPT 26.1218.6710.0 (x64). Found $($app.Version). Open ChatGPT normally and check ComposerPredictions.com for updates. Do not downgrade."
+  }
   $res=Join-Path $app.InstallLocation 'app\resources'
   $node=Join-Path $res 'cua_node\bin\node.exe'
   $hash=(Get-FileHash -LiteralPath (Join-Path $res 'webview.asar') -Algorithm SHA256).Hash
-  if($hash -ne '8E54ADC3B708EADDA820E26873107B793E1C56575CD3CF5752722A67459699F0'){throw 'Unrecognized app contents.'}
+  if($hash -ne '8E54ADC3B708EADDA820E26873107B793E1C56575CD3CF5752722A67459699F0' -or
+     (Get-FileHash -LiteralPath $node -Algorithm SHA256).Hash -ne '27B8025DB4993EECA2E1733D6A269EAC14AFC62F8153366F45BF0E28EDD1C4DA' -or
+     (Get-FileHash -LiteralPath (Join-Path $app.InstallLocation 'app\ChatGPT.exe') -Algorithm SHA256).Hash -ne '213E9F9D4ED7AEF6BE06B202E2744950180B738FC3E5D5F1F0E463C344FBC008'){
+    throw 'App files differ from the reviewed build. Open ChatGPT normally and check ComposerPredictions.com for updates.'
+  }
   $entry=Join-Path $PSScriptRoot 'session.mjs'
   & $node $entry Check
   if($LASTEXITCODE -ne 0){throw 'Package or preferences check failed.'}

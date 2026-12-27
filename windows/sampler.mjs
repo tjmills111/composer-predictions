@@ -31,6 +31,10 @@ export async function install(profile, choose, policyDecision) {
     if(kind==='completed'&&info.hasSuggestion)drafts++;
     last=kind;
   }
+  function skipped(reason){
+    last=reason;
+    return null;
+  }
   function rpc(method,params) {
     const id='personal-draft:'+crypto.randomUUID(), timeoutMs=method==='thread/sample'?90000:6000;
     return new Promise((resolve,reject)=>{
@@ -96,13 +100,18 @@ export async function install(profile, choose, policyDecision) {
     const current=()=>!stopped && enabled && policy && epoch===v && (!seen.has(t.threadId)||seen.get(t.threadId)===t.latestTurnId);
     if(!current())return null;
     if(!accountId || await hash(accountId)!==profile.account){
-      event('native_fallback',t);
+      if(!current())return null;
+      event('native_account',t);
       return consume(original.requestUserMessagePrediction(t,callback));
     }
-    if(!current()||!await consume(original.isEnabledByRemoteConfig()))return null;
+    if(!current())return null;
+    const available=await consume(original.isEnabledByRemoteConfig());
+    if(!current())return null;
+    if(!available)return skipped('unavailable');
     const cfg=await getConfig().catch(()=>{throw Error('Configuration unavailable')});
     const p=profile.prompts[mode];
-    if(!current()||cfg.is_enabled!==true)return null;
+    if(!current())return null;
+    if(cfg.is_enabled!==true)return skipped('unavailable');
     // Request a draft only in eligible local conversations.
     const {thread:source}=await rpc('thread/read',{threadId:t.threadId,includeTurns:false});
     // Do not resume, reconfigure, or write to an unloaded conversation.
@@ -110,15 +119,18 @@ export async function install(profile, choose, policyDecision) {
       event('native_unloaded',t);
       return consume(original.requestUserMessagePrediction(t,callback));
     }
-    if(!current()||source.id!==t.threadId||source.ephemeral||source.modelProvider!=='openai'||
-       source.collaborationMode?.mode==='plan'||cfg.unsupported_models?.some(x=>x===p.model||x===source.model))return null;
-    if(policyDecision(metadata.get(k),policy))return null;
+    if(!current()||source.id!==t.threadId)return null;
+    if(source.ephemeral)return skipped('temporary');
+    if(source.collaborationMode?.mode==='plan')return skipped('plan_mode');
+    if(source.modelProvider!=='openai'||cfg.unsupported_models?.some(x=>x===p.model||x===source.model))
+      return skipped('unsupported_model');
+    if(policyDecision(metadata.get(k),policy))return skipped('skipped');
     const params={threadId:t.threadId,expectedTurnId:t.latestTurnId,prompt:p.prompt,model:p.model,effort:p.effort,
       threadSource:'composer_predictions',turnTrigger:'composer_predictions',disableMcp:true,
       responsesapiClientMetadata:{prediction_source_thread_id:t.threadId,prediction_source_turn_id:t.latestTurnId,prediction_trigger:t.generationTrigger}};
     const formattedHash=await hash(params.prompt);
-    if(!current())return null;
-    if(entry.retry&&(recent.get(k)!==entry||policyDecision(metadata.get(k),policy)))return null;
+    if(!current()||recent.get(k)!==entry)return null;
+    if(policyDecision(metadata.get(k),policy))return skipped('skipped');
     if(formattedHash!==p.formattedHash){event('prompt_hash_mismatch',t);return null;}
     const proof={mode,promptVersion:p.promptVersion,originalHash:p.originalHash,formattedHash,bytes:p.bytes,
       model:params.model,requestedEffort:params.effort,sourceEffort:source.reasoningEffort,sourceModel:source.model,
@@ -134,15 +146,16 @@ export async function install(profile, choose, policyDecision) {
       event('timeout_retry',t,proof);
       return generate(t,callback,entry);
     }
+    if(!current()||recent.get(k)!==entry)return null;
     if(!answer?.responseId||answer.sourceTurnId!==t.latestTurnId){
       event('incompatible_response',t);return null;
     }
-    if(!current()||policyDecision(metadata.get(k),policy))return null;
+    if(policyDecision(metadata.get(k),policy))return skipped('skipped');
     const parsed=JSON.parse(answer.text);
     if(!Object.hasOwn(parsed,'suggestion')||!(parsed.suggestion===null||typeof parsed.suggestion==='string'))throw Error('Invalid draft');
     // Skip blank drafts.
     const emptyMessage='No useful next message suggested.';
-    if(!parsed.suggestion?.trim())return null;
+    if(!parsed.suggestion?.trim())return skipped('no_suggestion');
     let text=parsed.suggestion.trim();
     if(mode==='04'){
       const [marker]=p.markers;
@@ -155,7 +168,7 @@ export async function install(profile, choose, policyDecision) {
         }
         if(body===previous)break;
       }
-      if(!body||body===emptyMessage)return null;
+      if(!body||body===emptyMessage)return skipped('no_suggestion');
       else text='\n'+marker.open+' '+body+'\n\n'+marker.close+'\n\n';
     }
     const verified=answer.effectiveReasoningEffort??null;
@@ -209,7 +222,7 @@ export async function install(profile, choose, policyDecision) {
       });
     }
   };
-  function status(){return {loader,state:stopped?'native':!enabled?'preference_off':!policy?'native_policy_unavailable':
+  function status(){return {state:stopped?'native':!enabled?'preference_off':!policy?'native_policy_unavailable':
     services.cumberbatch===wrapper?'active':'detached',revision:profile.revision,drafts,last};}
   try{
     const subscribe=async(fn,handler)=>{
