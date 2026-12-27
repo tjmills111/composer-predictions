@@ -1,10 +1,21 @@
-# Maintaining Prompt Predictor
+# Maintaining ComposerPredictions.com
 
 ## What ships
 
 The public source of truth is the reviewed, general-purpose [prompt](skills/prompt-predictor/prompt.txt). The [Codex skill](skills/prompt-predictor/SKILL.md) renders the suggestion as text. The experimental [Windows launcher](windows/README.md) uses the app’s bundled runtime, checks the app and module fingerprints and requests a structured suggestion. The [website](docs/index.html) is static and lives in `docs/` on the main branch. Its examples are fictional. Only the website folder is served by GitHub Pages.
 
 No private repository checkout, user credentials, usage database, previous prompt archive or telemetry service is needed. Do not submit real conversations or local settings in issues, screenshots, tests or releases.
+
+## From an experiment to a public release
+
+Personal development and public distribution are separate. Trying a change in a personal setup leaves the public package and installed copies untouched. A maintainer chooses what to publish after review.
+
+1. Identify the specific improvement and the version actually in use. Recreate the problem with a fictional example. Check whether the proposed change helps someone who has none of the author’s background or settings.
+2. Adapt only the general-purpose change in this checkout. Remove personal assumptions and references. Keep conversation logs, identities, private evaluations, credentials, machine state and repository history out of this project. There is no automatic sync.
+3. Review prompt text, skill behavior and Windows delivery independently. A better draft does not establish compatibility with a new app build. Check the ordinary case, a correction to a draft and a decision the user still needs to make.
+4. Distinguish the **package** from the **prompt**. For example, v42.1 changes the name and Windows labels while retaining the v42 prompt. Keep the skill command `$prompt-predictor` stable. Explain visible changes, account usage, any migration and known limits in the release notes.
+
+The tool is currently free to download and use. Codex usage depends on the user’s account. Keep this distinction visible in setup instructions.
 
 ## Improve a draft
 
@@ -16,7 +27,13 @@ No private repository checkout, user credentials, usage database, previous promp
 
 - Keep one active version on main. Use a fresh tag for a new package. Update the version, prompt digest, draft markers if needed, setup URLs, site copy, release builder and tests together. Preserve previously published tags. Copy the skill prompt byte for byte into `docs/prompt.txt`.
 - Review app compatibility separately. Do not relax checks or change expected hashes just to make a new build pass. Test an isolated install, removal and return to the original app. A mocked request does not establish an on-screen draft.
-- Run `node --test tests/predictor.test.mjs` with Node 22 or newer. Preview with `python -m http.server --bind 127.0.0.1 --directory docs`. Check phone and desktop widths, all examples, copy, download, setup variants, keyboard access and links.
+- Run `node --test tests/predictor.test.mjs` with Node 22 or newer. Check the versioned URLs, both setup requests, launcher name and markers against the app and docs. Preview with `python -m http.server --bind 127.0.0.1 --directory docs`. Check phone and desktop widths, all examples, copy, download, setup variants, keyboard access and links.
 - Review the exact staged diff, filenames, author metadata, paths and license before committing. Run `python tools/package.py` on the clean commit, rebuild and compare checksums. The file list is explicit. The pattern check is a backstop. Read the content before publishing.
-- Publish the reviewed commit, tag, ZIP, SHA256SUMS.txt and release notes. Keep the repository public and the Pages source at main /docs. Keep `docs/CNAME` aligned with Cloudflare DNS and check HTTPS on the root and www hosts.
+- After authorization, push a fresh tag pointing at the reviewed commit. Publish the matching ZIP and SHA256SUMS.txt from `dist/<tag>/` and release notes. Check the downloads before advancing main. Never move a published tag or replace issued files. Serve `docs/` from main on GitHub Pages. Keep `docs/CNAME` aligned with Cloudflare DNS and check HTTPS on the root and www hosts.
 - Verify the tag, release downloads and asset hashes as a signed-out visitor. Install the skill into a fresh temporary destination, compare both files with the tag, verify the website prompt hash and try the example controls. Say what was simulated and what was observed.
+
+## Updating and recovering
+
+Public releases are opt-in. Link users to the [skill update steps](README.md#update-or-remove) or the [Windows update steps](windows/README.md#remove-or-update). Test that a previous installation is preserved and can be restored. Avoid promising compatibility after an app update.
+
+If an issue affects a release, document it, direct people to the last compatible release and restore the working site links on main. Use a new commit for corrections. Publish any replacement package under a new tag and recheck the entire download path. Changing the site cannot change copies already installed.

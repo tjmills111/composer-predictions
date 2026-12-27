@@ -7,6 +7,32 @@ import {makeProfile,choose,digest} from '../windows/profile.mjs';
 import {policyDecision} from '../windows/policy.mjs';
 
 const body=readFileSync(new URL('../skills/prompt-predictor/prompt.txt',import.meta.url),'utf8');
+const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+test('site, installer, release URLs and both instruction sets agree',()=>{
+  const html=source('docs/index.html'), guide=source('windows/README.md');
+  const readme=source('README.md'), skill=source('skills/prompt-predictor/SKILL.md');
+  const version=source('tools/package.py').match(/^VERSION = "(v[\d.]+)"$/m)[1];
+  const launcher=source('windows/Manage.ps1').match(/^\$link=Join-Path \$programs '([^']+)\.lnk'/m)[1];
+  const [marker]=makeProfile().prompts['04'].markers;
+  for(const page of [html,guide]){
+    assert.ok(page.includes(launcher));
+    assert.ok(page.includes(marker.open));
+    assert.ok(page.includes('/releases/tag/'+version));
+  }
+  assert.ok(guide.includes(marker.close));
+  assert.ok(html.includes('<title>ComposerPredictions.com'));
+  assert.ok(readme.startsWith('# ComposerPredictions.com'));
+  assert.ok(skill.includes('# ComposerPredictions.com · '+version));
+  assert.match(skill,/^name: prompt-predictor$/m);
+  for(const doc of [html,readme]){
+    assert.ok(doc.includes('/tree/'+version+'/skills/prompt-predictor'));
+    assert.ok(doc.includes('$prompt-predictor'));
+  }
+  assert.ok(readme.includes('/download/'+version+'/composer-predictions-'+version+'.zip'));
+  assert.ok(guide.includes('composer-predictions-'+version+'.zip'));
+  assert.ok(readme.includes(html.match(/<pre id="skillText">(.+?)<\/pre>/)[1]));
+  assert.ok(guide.includes(html.match(/<pre id="autoText">(.+?)<\/pre>/)[1]));
+});
 test('one v42 source for the site, skill and Windows app',()=>{
   assert.equal(readFileSync(new URL('../docs/prompt.txt',import.meta.url),'utf8'),body);
   const p=makeProfile().prompts['04'];
@@ -23,6 +49,7 @@ test('preferences apply once and reset without modifying the prompt',()=>{
   assert.deepEqual(before,makeProfile(''));
   assert.throws(()=>makeProfile('é'.repeat(513)));
   assert.throws(()=>makeProfile('[Prompt Predictor draft]'));
+  assert.throws(()=>makeProfile('[ComposerPredictions.com draft]'));
   assert.throws(()=>makeProfile('','invalid'));
 });
 
@@ -68,10 +95,10 @@ test('enrollment hashes the account and restores native predictions',async()=>{
 test('duplicates, revisits, formatting, health and shutdown',async()=>{
   const f=fixture();
   assert.equal((await f.apply()).state,'active');
-  f.answer='[AI draft] Try again. [End AI draft]';
+  f.answer='[Prompt Predictor draft] [AI draft] Try again. [End AI draft] [End Prompt Predictor draft]';
   const [a,b]=await Promise.all([f.request(),f.request('t','catch_up')]);
   assert.equal(a,b);
-  assert.equal(a.text,'\n[Prompt Predictor draft] Try again.\n\n[End Prompt Predictor draft]\n\n');
+  assert.equal(a.text,'\n[ComposerPredictions.com draft] Try again.\n\n[End ComposerPredictions.com draft]\n\n');
   assert.equal(f.calls.length,1);
   assert.equal(f.calls[0].disableMcp,true);
   assert.equal(f.status().drafts,1);

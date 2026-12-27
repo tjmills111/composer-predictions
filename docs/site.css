@@ -6,7 +6,7 @@ header,main,footer{width:min(1120px,89%);margin:auto}
 header,nav,.brand,.bar,.row,.actions,footer,footer div,.switch,.bar div{display:flex;align-items:center}
 header,footer,.bar,.row{justify-content:space-between}
 header{height:88px;border-bottom:1px solid var(--line)}
-.brand{font-weight:680;gap:11px;letter-spacing:-.8px;font-size:21px}
+.brand{white-space:nowrap;font-weight:680;gap:11px;letter-spacing:-.8px;font-size:21px}
 nav{gap:32px;font-weight:550;font-size:14px}
 a,button{color:inherit;text-decoration:none}
 a,button,summary{transition:color .15s,background .15s,transform .15s;cursor:pointer}
@@ -15,7 +15,7 @@ a:hover,button:hover,summary:hover,.under{color:var(--accent)}
 :focus-visible{outline:3px solid #116886;outline-offset:4px}
 svg{width:1.18em;height:1.18em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .symbols{position:absolute;width:0;height:0}
-.hero{display:grid;grid-template-columns:1.03fr 1fr;gap:5%;align-items:center;padding:clamp(60px,6vw,96px) 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:5%;align-items:center;padding:clamp(60px,6vw,96px) 0}
 .label,.flow,.caption,.bar>span{font:12px/1.5 var(--mono)}
 .label,.bar>span{font-weight:600;text-transform:uppercase;letter-spacing:1.45px}
 .label,.flow{color:var(--accent)}
@@ -48,7 +48,7 @@ button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px
 .flow svg{height:23px;width:23px;transform:translateY(-5px)}
 #composer{border:1px solid #e7ad96;border-radius:13px;background:#fff7f0;padding:14px 16px 11px}
 #composer.edit{background:white;border-color:#838d7a}
-#draft{display:block;color:#724539;resize:vertical;width:100%;padding:0;background:none;font:16px/1.47 "Segoe UI",system-ui,sans-serif;border:0;min-height:6em}
+#draft{field-sizing:content;display:block;color:#724539;resize:vertical;width:100%;padding:0;background:none;font:16px/1.47 "Segoe UI",system-ui,sans-serif;border:0;min-height:6em}
 .edit #draft{color:var(--ink)}
 #draft:focus{outline:none}
 #composer:focus-within{box-shadow:0 0 0 2px #b955343b}
@@ -70,6 +70,7 @@ code{background:#edede6;padding:.1em .28em;border-radius:4px;color:#373a35}
 .switch{width:max-content;max-width:100%;margin-bottom:23px}
 .switch button{font-size:14px;padding:8px 17px}
 .set h3{font-size:22px}
+.set,.questions,.split>div{min-width:0;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;background:var(--white);padding:18px 20px;font-size:14px;line-height:1.55}
 .set .primary{margin-bottom:6px}
 .notice{border-left:2px solid var(--accent);padding-left:14px;font-size:15px}
@@ -102,8 +103,12 @@ footer div{gap:23px}
   article h2{margin-top:0}.split>div:first-child p{max-width:none;margin-bottom:26px}
   footer{align-items:start;flex-direction:column}
 }
+@media(max-width:700px){
+  nav{gap:18px;font-size:14px;white-space:nowrap}nav a:first-child{display:none}
+  .brand{font-size:19px;gap:8px}
+}
 @media(max-width:540px){
-  header{height:68px}.brand{gap:8px;font-size:18px}.brand img{width:27px;height:27px}
+  header{height:68px}.brand{gap:7px;font-size:clamp(14px,4.2vw,18px)}.brand img{width:27px;height:27px}
   nav{gap:16px;font-size:13px}nav a:first-child{display:none}
   .hero{padding-top:40px}.actions{gap:18px;margin-top:25px}.primary{padding:0 15px;min-height:46px}
   .actions a{gap:6px}.bar,.content{padding:14px}.bar>span{font-size:10px}
@@ -111,5 +116,6 @@ footer div{gap:23px}
   #draft{min-height:7.5em}.switch button{padding:8px 12px;font-size:13px}
   #feedback:not(:empty){width:86%}.row{font-size:11px}
 }
-@media(max-width:370px){nav a:nth-child(2),.bar>span{display:none}.bar{justify-content:center}.actions{gap:12px}h1{font-size:40px}.actions a{font-size:13px}#draft{min-height:9em}}
+@media(max-width:460px){nav a:nth-child(2){display:none}}
+@media(max-width:370px){.brand{letter-spacing:-.65px}.brand img{width:23px;height:23px}nav{font-size:12px}.bar>span{display:none}.bar{justify-content:center}.actions{gap:12px}h1{font-size:clamp(34px,11.5vw,40px)}.actions a{font-size:13px}#draft{min-height:9em}.switch button{padding-inline:9px}.caption{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

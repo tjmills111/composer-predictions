@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "v42"
+VERSION = "v42.1"
 FILES = """
 .gitattributes .gitignore LICENSE README.md MAINTAINING.md
 docs/.nojekyll docs/CNAME docs/index.html docs/mark.svg docs/prompt.txt
@@ -37,8 +37,8 @@ def build():
             raise ValueError("Review possible private data in " + name)
     if files["docs/prompt.txt"] != files["skills/prompt-predictor/prompt.txt"]:
         raise ValueError("Prompt copies differ")
-    out = ROOT / "dist"
-    out.mkdir(exist_ok=True)
+    out = ROOT / "dist" / VERSION
+    out.mkdir(parents=True, exist_ok=True)
     archive = out / f"composer-predictions-{VERSION}.zip"
     with zipfile.ZipFile(archive, "w") as z:
         for name in sorted(paths):

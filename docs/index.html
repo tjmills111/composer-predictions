@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
-<meta name="description" content="Prompt Predictor drafts a follow-up message from your Codex conversation. Try an example, install the open-source skill or download the prompt.">
+<meta name="description" content="ComposerPredictions.com drafts your next message in Codex. Try an example, install the free open-source skill or download the prompt.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>Prompt Predictor — Draft your next message in Codex</title>
+<title>ComposerPredictions.com — Draft your next message in Codex</title>
 <link rel="canonical" href="https://composerpredictions.com/">
-<meta property="og:title" content="Prompt Predictor for Codex">
+<meta property="og:site_name" content="ComposerPredictions.com">
+<meta property="og:title" content="ComposerPredictions.com — Your next prompt, already drafted">
 <meta property="og:description" content="Get a second opinion on what to ask next. Try a draft, edit it and keep what helps.">
 <meta property="og:url" content="https://composerpredictions.com/">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=42.1">
 <script src="site.js" defer></script>
 </head>
 <body>
@@ -23,15 +24,15 @@
 <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
 </svg>
-<header><a class="brand" href="./"><img src="mark.svg" alt="" width="32" height="32">Prompt Predictor</a>
+<header><a class="brand" href="./"><img src="mark.svg" alt="" width="32" height="32">ComposerPredictions.com</a>
 <nav aria-label="Main"><a href="#how">How it works</a><a href="#setup">Set up</a><a href="https://github.com/tjmills111/composer-predictions">GitHub <svg><use href="#external"/></svg></a></nav></header>
 <main>
 <section class="hero">
 <div class="intro">
-<div class="label"><i></i> Open source &nbsp; / &nbsp; v42</div>
+<div class="label"><i></i> Free &amp; open source &nbsp; / &nbsp; v42.1</div>
 <h1>Your next prompt,<br><em>already drafted.</em></h1>
-<p>Prompt Predictor reads the exchange in Codex and drafts a follow-up. Sometimes it’s what you were about to type. Sometimes it’s a question you missed.</p>
-<div class="actions"><a class="primary" href="#setup">Add to Codex <svg><use href="#down"/></svg></a><a class="plain" href="prompt.txt" download="prompt-predictor-v42.txt"><svg><use href="#download"/></svg>Download prompt</a></div>
+<p>Get a suggested follow-up based on your conversation in Codex. Sometimes it’s what you were about to type. Sometimes it’s a question you missed.</p>
+<div class="actions"><a class="primary" href="#setup">Add to Codex <svg><use href="#down"/></svg></a><a class="plain" href="prompt.txt" download="composer-predictions-v42.txt"><svg><use href="#download"/></svg>Download prompt</a></div>
 </div>
 <div class="demo" aria-label="Interactive example of the Windows experience">
 <div class="sheet">
@@ -52,32 +53,32 @@
 <article><svg viewBox="0 0 68 48" aria-hidden="true"><rect x="4" y="8" width="55" height="32" rx="7"/><path class="accent" d="M16 24h29m-9-8 9 8-9 8m12-16v16"/></svg><h2>You decide what to send.</h2><p>Use it as written, change a line or ignore it. In the Windows app, Tab puts the suggestion in your composer for editing.</p></article>
 </section>
 <section id="setup" class="split">
-<div><div class="label">Setup</div><h2>Add to Codex</h2><p>Pick how you want drafts to appear. Both options use the same v42 prompt.</p></div>
+<div><div class="label">Setup</div><h2>Add to Codex</h2><p>Choose where drafts appear. Both options use the same v42 prompt.</p><p>The tool is free to download and use. Generating drafts uses your Codex account. Your plan’s limits and any usage charges still apply.</p></div>
 <div class="set">
 <div class="switch" role="group" aria-label="Setup method"><button aria-pressed="true" data-mode="skill">On demand</button><button aria-pressed="false" data-mode="auto">Automatic · Windows</button></div>
 <div id="skill"><h3>Ask for a draft in any conversation.</h3><p>Copy this request into a local Codex chat. It installs a small text-only skill. No background process or separate API key.</p>
-<pre id="skillText">$skill-installer Install the prompt-predictor skill from https://github.com/tjmills111/composer-predictions/tree/v42/skills/prompt-predictor for my user account. Preserve any existing copy. Tell me how to use it.</pre>
+<pre id="skillText">$skill-installer Install the prompt-predictor skill from https://github.com/tjmills111/composer-predictions/tree/v42.1/skills/prompt-predictor for my user account. Preserve any existing copy. Tell me how to use it.</pre>
 <button class="primary copy" data-copy="skillText"><svg><use href="#copy"/></svg>Copy setup request</button>
 <p>Once installed, type <code>$prompt-predictor</code> after a reply. It gives you a message to copy and edit. If the skill doesn’t appear, restart Codex.</p>
-<a class="under" href="https://github.com/tjmills111/composer-predictions/tree/v42/skills/prompt-predictor">Read the skill on GitHub ↗</a></div>
+<a class="under" href="https://github.com/tjmills111/composer-predictions/tree/v42.1/skills/prompt-predictor">Read the skill on GitHub ↗</a></div>
 <div id="auto"><h3>See a draft in the message box.</h3>
 <p>Experimental. Requires Windows 11, ChatGPT desktop build <code>26.1218.6710.0</code>, local Codex, Show predictions and access to GPT-6.3 Astra. App updates can break it.</p>
 <p class="notice">Only use this on a trusted PC. The shortcut opens a local debugging port that other programs could use to control the app. Drafts use your signed-in account and can count against usage.</p>
-<pre id="autoText">Help me set up automatic Prompt Predictor drafts in my local Windows Codex app from https://github.com/tjmills111/composer-predictions/releases/tag/v42. Download the ZIP and SHA256SUMS.txt, verify the checksum, extract into a new local folder, and follow windows/README.md. Check compatibility, explain local debugging and account usage, and ask me before installing. Walk me through restart and verification. Leave any existing installation intact.</pre>
+<pre id="autoText">Help me set up ComposerPredictions.com for automatic drafts in my local Windows Codex app. Use https://github.com/tjmills111/composer-predictions/releases/tag/v42.1 and download the ZIP and SHA256SUMS.txt. Verify the checksum, extract into a new local folder, and follow windows/README.md. Check compatibility, explain local debugging and account usage, and ask me before installing. Walk me through restart and verification. Leave any existing installation intact.</pre>
 <button class="primary copy" data-copy="autoText"><svg><use href="#copy"/></svg>Copy Windows setup</button>
-<p>After setup, fully quit ChatGPT, including the tray. Open <strong>ChatGPT with Prompt Predictor v42</strong> from Start. Look for <code>[Prompt Predictor draft]</code> after a reply. Press Tab to edit.</p>
-<a class="under" href="https://github.com/tjmills111/composer-predictions/releases/tag/v42">Windows ZIP and checksum ↗</a> · <a class="under" href="https://github.com/tjmills111/composer-predictions/blob/v42/windows/README.md">Full instructions ↗</a></div>
+<p>After setup, fully quit ChatGPT, including the tray. Open <strong>ChatGPT with ComposerPredictions.com</strong> from Start. Look for <code>[ComposerPredictions.com draft]</code> after a reply. Press Tab to edit.</p>
+<a class="under" href="https://github.com/tjmills111/composer-predictions/releases/tag/v42.1">Windows ZIP and checksum ↗</a> · <a class="under" href="https://github.com/tjmills111/composer-predictions/blob/v42.1/windows/README.md">Full instructions ↗</a></div>
 </div></section>
 <section class="split" id="prompt">
 <div><div class="label">Under the hood</div><h2>Read the prompt</h2><p>Take the whole thing or borrow a line. The download is the drafting instruction, including its JSON output format.</p>
-<a class="under" href="prompt.txt" download="prompt-predictor-v42.txt"><svg><use href="#download"/></svg> Download v42 (.txt)</a></div>
+<a class="under" href="prompt.txt" download="composer-predictions-v42.txt"><svg><use href="#download"/></svg> Download v42 (.txt)</a></div>
 <div class="questions">
 <details id="read"><summary>Show the full prompt</summary><div><a class="under" href="prompt.txt">Open plain text ↗</a> <button class="copy under" hidden data-copy="raw">Copy prompt</button><pre id="raw"></pre></div></details>
-<details><summary>What happens to my chats?</summary><p>This page uses fixed examples and has no analytics. Predictor uses your Codex conversation through your existing account. It keeps no separate chat archive and sends nothing to this site. Your usual provider’s data settings still apply.</p><p>The Windows option keeps a local account hash and optional writing preferences. It temporarily caches recent drafts to avoid asking twice. Draft counts and status stay in memory while the app runs.</p></details>
+<details><summary>What happens to my chats?</summary><p>This page uses fixed examples and has no analytics. ComposerPredictions.com uses your Codex conversation through your existing account. It keeps no separate chat archive and sends nothing to this site. Your usual provider’s data settings still apply.</p><p>The Windows option keeps a local account hash and optional writing preferences. It temporarily caches recent drafts to avoid asking twice. Draft counts and status stay in memory while the app runs.</p></details>
 <details><summary>Can I change how it writes?</summary><p>Try <code>$prompt-predictor Keep it to two sentences and flag anything I haven’t decided.</code> To tune it, give it an example of a miss and say what you wanted. The <a class="under" href="https://github.com/tjmills111/composer-predictions#tune-the-drafts">guide</a> covers lasting preferences and comparing drafts.</p></details>
-<details><summary>How do I update or remove it?</summary><p>Ask Codex to compare your copy with the <a class="under" href="https://github.com/tjmills111/composer-predictions/releases/latest">latest release</a> and preserve your changes. Updates are manual. Remove the skill by moving its folder outside the skills directory. For automatic drafts, quit fully and open ChatGPT normally. <a class="under" href="https://github.com/tjmills111/composer-predictions/blob/v42/windows/README.md#remove-or-update">Remove the shortcut</a> when you’re done.</p></details>
+<details><summary>Can I update, roll back or remove it?</summary><p>Updates are manual. If you have v42, you already have the same prompt. You can keep using <code>$prompt-predictor</code>.</p><p>For the <a class="under" href="https://github.com/tjmills111/composer-predictions#update-or-remove">skill</a>, keep a backup outside the skills folder. Restore it to roll back. For <a class="under" href="https://github.com/tjmills111/composer-predictions/blob/v42.1/windows/README.md#remove-or-update">Windows</a>, keep your old release folder. Its script removes the shortcut or restores it on a compatible build.</p></details>
 </div></section>
 <div id="feedback" role="status"></div>
 </main>
-<footer><span>Prompt Predictor · Independent project, unaffiliated with OpenAI.</span><div><a href="https://github.com/tjmills111/composer-predictions/blob/v42/LICENSE">MIT license</a><a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem ↗</a></div></footer>
+<footer><span>ComposerPredictions.com · Independent project, unaffiliated with OpenAI.</span><div><a href="https://github.com/tjmills111/composer-predictions/blob/v42.1/LICENSE">MIT license</a><a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem ↗</a></div></footer>
 </body></html>

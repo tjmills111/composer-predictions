@@ -64,7 +64,7 @@ for(;;){
     break;
   }catch{
     if(Date.now()>=deadline){
-      console.error('Predictor unavailable. Check the version, sign-in, Show predictions and preferences. Quit fully to close local debugging.');
+      console.error('ComposerPredictions.com unavailable. Check the version, sign-in, Show predictions and preferences. Quit fully to close local debugging.');
       process.exitCode=1;
       break;
     }

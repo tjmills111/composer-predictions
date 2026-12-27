@@ -2,8 +2,9 @@
 param([ValidateSet('Check','Install','Launch','Status','Remove')][string]$Action='Check')
 $ErrorActionPreference='Stop'
 $programs=[Environment]::GetFolderPath('Programs')
-$link=Join-Path $programs 'ChatGPT with Prompt Predictor v42.lnk'
-$owner='Composer Predictions - local Windows launcher'
+$link=Join-Path $programs 'ChatGPT with ComposerPredictions.com.lnk'
+$priorLink=Join-Path $programs 'ChatGPT with Prompt Predictor v42.lnk'
+$owner='ComposerPredictions.com - local Windows launcher'
 $exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 $arguments='-NoProfile -NonInteractive -WindowStyle Hidden -File "'+$PSCommandPath+'" -Action Launch'
 function Get-VerifiedShortcut {
@@ -29,6 +30,9 @@ try {
     if($shortcut){Remove-Item -LiteralPath $link}
     'Shortcut removed. Local preferences, account binding and release folder retained.'
     return
+  }
+  if($Action -in 'Check','Install' -and (Test-Path -LiteralPath $priorLink)){
+    throw 'Existing v42 shortcut found. Keep using it or follow the update steps in windows/README.md.'
   }
   if([Environment]::OSVersion.Version.Build -lt 22000){throw 'Windows 11 required.'}
   $app=Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version -Descending | Select-Object -First 1
@@ -77,6 +81,6 @@ try {
   if($LASTEXITCODE -ne 0){throw 'Check sign-in, one open window and Show predictions.'}
 } catch {
   if($Action -ne 'Launch'){throw}
-  [void](New-Object -ComObject WScript.Shell).Popup(($_.Exception.Message+" Fully quit ChatGPT to close local debugging."),30,'Prompt Predictor',48)
+  [void](New-Object -ComObject WScript.Shell).Popup(($_.Exception.Message+" Fully quit ChatGPT to close local debugging."),30,'ComposerPredictions.com',48)
   exit 1
 }

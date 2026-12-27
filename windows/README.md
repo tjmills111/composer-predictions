@@ -1,6 +1,6 @@
-# Automatic drafts for Windows · experimental
+# ComposerPredictions.com · Windows v42.1
 
-Use this option to get a suggestion in your composer after eligible replies. The [on-demand skill](../README.md#install-the-skill) is simpler, works on more builds and needs no debugging port.
+This experimental option suggests a message in your composer after eligible replies. The [on-demand skill](../README.md#install-the-skill) is simpler, works on more builds and needs no debugging port. Both are free to install and use. Your Codex usage limits and any model charges still apply.
 
 ## Before you start
 
@@ -13,12 +13,12 @@ Use this option to get a suggestion in your composer after eligible replies. The
 ## Ask Codex to help
 
 ```text
-Help me set up automatic Prompt Predictor drafts in my local Windows Codex app from https://github.com/tjmills111/composer-predictions/releases/tag/v42. Download the ZIP and SHA256SUMS.txt, verify the checksum, extract into a new local folder, and follow windows/README.md. Check compatibility, explain local debugging and account usage, and ask me before installing. Walk me through restart and verification. Leave any existing installation intact.
+Help me set up ComposerPredictions.com for automatic drafts in my local Windows Codex app. Use https://github.com/tjmills111/composer-predictions/releases/tag/v42.1 and download the ZIP and SHA256SUMS.txt. Verify the checksum, extract into a new local folder, and follow windows/README.md. Check compatibility, explain local debugging and account usage, and ask me before installing. Walk me through restart and verification. Leave any existing installation intact.
 ```
 
 ## Setup for you or a local Codex assistant
 
-Use the [release ZIP and SHA256SUMS.txt](https://github.com/tjmills111/composer-predictions/releases/tag/v42). Check the ZIP using `Get-FileHash .\composer-predictions-v42.zip -Algorithm SHA256` and compare it with the checksum before extracting. Keep the full extracted folder in a stable local location. Review the code. If local script policy blocks it, stop and use the skill. Don’t change policy.
+Use the [release ZIP and SHA256SUMS.txt](https://github.com/tjmills111/composer-predictions/releases/tag/v42.1). Check the ZIP using `Get-FileHash .\composer-predictions-v42.1.zip -Algorithm SHA256` and compare it with the checksum before extracting. Keep the full extracted folder in a stable local location. Review the code. If local script policy blocks it, stop and use the skill. Don’t change policy.
 
 Open Windows PowerShell in the extracted folder containing this README’s parent directory, so `windows\Manage.ps1` is below you. Run the read-only check.
 
@@ -32,11 +32,11 @@ Stop on an error. Preserve any earlier pilot or custom setup. The check uses the
 powershell.exe -NoProfile -File .\windows\Manage.ps1 -Action Install
 ```
 
-Give the user the extracted folder path. Save work, fully quit ChatGPT including the tray, then launch **ChatGPT with Prompt Predictor v42** from Start. Use this shortcut each time. Keep a single window open during launch. Wait for sign-in and try an ordinary local exchange.
+Give the user the extracted folder path. Save work, fully quit ChatGPT including the tray, then launch **ChatGPT with ComposerPredictions.com** from Start. Use this shortcut each time. Keep a single window open during launch. Wait for sign-in and try an ordinary local exchange.
 
 ## Verify
 
-Look for `[Prompt Predictor draft]` and `[End Prompt Predictor draft]`. Press **Tab** to edit and review the text. Nothing sends until you send it. You can add a comment before or after the draft. For continuing use you can tell Codex in your own project instructions that the marked text is a proposed message generated before seeing your comments, and that your corrections take priority. No instructions are edited automatically.
+Look for `[ComposerPredictions.com draft]` and `[End ComposerPredictions.com draft]`. Press **Tab** to edit and review the text. Nothing sends until you send it. You can add a comment before or after the draft. For continuing use you can tell Codex in your own project instructions that the marked text is a proposed message generated before seeing your comments, and that your corrections take priority. No instructions are edited automatically.
 
 ```powershell
 powershell.exe -NoProfile -File .\windows\Manage.ps1 -Action Status
@@ -56,4 +56,10 @@ Fully quit and open ChatGPT normally to stop using automatic drafts. To remove t
 powershell.exe -NoProfile -File .\windows\Manage.ps1 -Action Remove
 ```
 
-Removal leaves your release folder, preferences and account hash in place. You can remove those separately after checking the contents. For an update, check the [latest release](https://github.com/tjmills111/composer-predictions/releases/latest), verify and extract it in a new folder and read its compatibility notes. Keep the old folder. Remove the old shortcut with the original script, then check and install the new one if supported. The same data folder preserves your preferences. To roll back, remove the new shortcut and reinstall from the previous compatible folder. Never mix versions in one folder.
+Removal leaves your release folder, preferences and account hash in place. You can remove those separately after checking the contents.
+
+**Moving from v42?** The prompt is unchanged. The shortcut and draft labels now use ComposerPredictions.com. If your own instructions refer to the earlier labels, review them against the [new labels](#verify). The installer stops if it finds the v42 shortcut and leaves it intact. You can keep using that release.
+
+1. **Prepare.** Check the [latest package](https://github.com/tjmills111/composer-predictions/releases/latest) for app compatibility. Verify and extract it into a new folder. Keep your existing release and a copy of any preferences.
+2. **Switch.** Quit ChatGPT fully. Run `Remove` from the old folder. Run `Check` and then `Install` from the new one. Both packages use the same local preferences folder. Restart with the new shortcut and [verify a draft](#verify).
+3. **Roll back.** If the new copy fails, quit fully. If installed, run its `Remove` action. From the old folder, run `Check` and `Install` and use its original shortcut. Restore any preferences you changed. If neither build is compatible, open ChatGPT normally and use the skill.
