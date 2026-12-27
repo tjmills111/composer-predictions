@@ -28,3 +28,15 @@
 !/docs/robots.txt
 !/docs/sitemap.xml
 !/docs/preview.png
+!/claude/
+!/claude/README.md
+!/claude/.claude-plugin/
+!/claude/.claude-plugin/plugin.json
+!/claude/hooks/
+!/claude/hooks/register.mjs
+!/claude/hooks/hooks.json
+!/claude/prompt-predictor/
+!/claude/prompt-predictor/SKILL.md
+!/docs/claude/
+!/docs/claude/index.html
+!/tools/package_claude.py

@@ -23,6 +23,12 @@ The tool is currently free to download and use. Codex usage depends on the userâ
 2. Compare the current and proposed drafts against that case, a routine follow-up and a case where the user still needs to decide. Watch for inventing permission, losing a qualification or turning easy work into a longer conversation.
 3. Keep the smallest change that improves the decision or result. Separate an individual writing preference from behavior worth changing for everyone. Document uncertainty in the release notes. No automatic edits to installed instructions.
 
+## Claude releases
+
+Use a separate immutable `claude-vX.Y.Z` tag. Match the version in the plugin manifest, Claude page, guides, skill and `tools/package_claude.py`. Keep the shared prompt embedded verbatim in the mod. Run `node --test tests/*.test.mjs`, validate the plugin with the targeted Claude Code builds and check an interactive session. Verify Tab editing, an occupied prompt and a decision left open. Test the chat skill separately. Visit both pages and exercise the clipboard and prompt reader on each.
+
+From the clean reviewed commit run `python -B tools/package_claude.py` twice. Inspect the exact ZIP entries and checksums. Publish both Claude ZIPs and SHA256SUMS.txt under that tag with `--latest=false` so the Codex updater still resolves its own release. Check public bytes and the terminal command before advancing main. Keep the full repository allowlist current. Build issued artifacts only from the appropriate tag.
+
 ## Release checklist
 
 - Keep one active version on main. Use a fresh tag for a new package. Update the version, prompt digest, draft markers if needed, setup URLs, site copy, release builder and tests together. Preserve previously published tags. Copy the skill prompt byte for byte into `docs/prompt.txt`.

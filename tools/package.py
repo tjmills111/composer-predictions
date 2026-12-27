@@ -15,6 +15,9 @@ skills/prompt-predictor/SKILL.md skills/prompt-predictor/prompt.txt
 tests/predictor.test.mjs tools/package.py windows/Activate.ps1 windows/Manage.ps1
 windows/README.md windows/bindings.mjs windows/policy.mjs windows/profile.mjs
 windows/sampler.mjs windows/session.mjs
+claude/.claude-plugin/plugin.json claude/hooks/register.mjs claude/hooks/hooks.json
+claude/prompt-predictor/SKILL.md claude/README.md docs/claude/index.html
+tests/claude.test.mjs tools/package_claude.py
 """.split()
 
 

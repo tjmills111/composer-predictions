@@ -2,6 +2,10 @@
 
 [See the example and copy setup](https://composerpredictions.com/) · [Read the v42 prompt](skills/prompt-predictor/prompt.txt) · [Release v42.1](https://github.com/tjmills111/composer-predictions/releases/tag/v42.1)
 
+**Using Claude?** [Try automatic drafts in the Claude Code terminal](https://composerpredictions.com/claude/) · [Download the Claude plugin or chat skill](https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.1.0) · [Installation and removal](claude/README.md)
+
+## Codex
+
 On a supported Windows PC, an editable follow-up appears in the message box automatically after eligible Codex replies. Sometimes it’s the next step. Sometimes it’s a question that changes what you do next.
 
 > **Codex** — I fixed the checkout bug. All 38 tests pass.
@@ -65,4 +69,4 @@ Both modes use your current Codex account. The skill is text only. Windows keeps
 
 The [source and release guide](MAINTAINING.md) explains how the prompt, package and site fit together. The [plain text prompt](https://composerpredictions.com/#prompt) requests a JSON suggestion. Copying the text alone does not enable automatic drafts. The skill presents just the message. The Windows option adds draft markers and checks the reply before returning it to the app.
 
-Independent project. Unaffiliated with OpenAI. [MIT](LICENSE).
+Independent project. Unaffiliated with OpenAI or Anthropic. [MIT](LICENSE).

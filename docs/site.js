@@ -30,6 +30,9 @@ reader.onclose = () => {
 };
 
 const feedback = {
+  commandText: 'Command copied. Run it in a terminal outside Claude.',
+  claudeText: 'Setup message copied. Paste it into Claude Code.',
+  replyText: 'Reply instruction copied. Paste it into a chat.',
   autoText: 'Setup message copied. Paste it into a local Codex chat.',
   skillText: 'Manual skill setup copied. Paste it into Codex.',
   raw: 'Prompt copied. This alone won’t enable automatic drafts.'
@@ -58,7 +61,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 }
 
 async function loadPrompt() {
-  const response = await fetch('prompt.txt?v=42');
+  const response = await fetch(byId('prompt').href + '?v=42');
   if (!response.ok) return;
   const prompt = await response.text();
   if (!prompt.startsWith('Your role')) return;
