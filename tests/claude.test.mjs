@@ -12,7 +12,7 @@ const version = JSON.parse(read('claude/.claude-plugin/plugin.json')).version;
 test('Claude page, commands and release files agree', () => {
   const tag = 'claude-v' + version;
   assert.ok(read('tools/package_claude.py').includes('VERSION = "' + version + '"'));
-  for (const id of ['commandText', 'claudeText', 'replyText']) {
+  for (const id of ['commandText', 'claudeText', 'versionText', 'replyText']) {
     const text = page.split('<pre id="' + id + '">')[1].split('</pre>')[0];
     assert.ok(guide.includes(text));
     assert.ok(page.includes('data-copy="' + id + '"'));
@@ -178,4 +178,20 @@ test('ignore ordinary, ambiguous, automated and blocked submissions', async () =
   }
   const prior = {additionalContext:['retained']};
   assert.equal(f.hooks[submitEvent + ':fallback'](f.api, {prompt:marked}, () => prior), prior);
+});
+
+test('version preview reports this module, skips the fork and expires with the turn', async () => {
+  const text = page.split('<pre id="versionText">')[1].split('</pre>')[0];
+  for (const surface of ['desktop','terminal']) {
+    const f = fixture();
+    f.api.session.surfaces = async () => [surface];
+    f.turn({text});
+    await f.tasks.pop()();
+    assert.deepEqual(f.shown, [`ComposerPredictions.com v${version} is running in this conversation.`]);
+    f.turn({text});
+    f.fire('session.detach');
+    await f.tasks.pop()();
+    assert.equal(f.shown.length, 1);
+    assert.equal(f.prompts.length, 0);
+  }
 });

@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?v=questions1">
-<script src="../site.js?v=c421" defer></script>
+<script src="../site.js?v=c440" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,25 +36,28 @@
 <section class="opening">
 <div class="intro">
 <div class="platform" role="navigation" aria-label="Choose your app"><a href="../">Codex</a><a href="./" aria-current="page">Claude</a></div>
-<div class="label">Claude Code <span>·</span> Desktop + terminal <span>·</span> v42.3.0</div>
+<div class="label">Claude Code <span>·</span> Desktop + terminal <span>·</span> v42.4.0</div>
 <h1>The question<br><em>you didn’t ask.</em></h1>
 <p class="lead">After Claude Code replies, a second AI pass looks for a detail that could change the answer. It suggests a follow-up in the message box. Press <kbd>Tab</kbd> to edit or type your own. <a href="#chat">Using Chat or Cowork?</a></p>
 <div class="choices"><a class="jump" href="#auto">Set up drafts ↓</a><a href="../personalize/#claude">Personalize my drafts →</a></div>
 </div>
 <div id="auto">
-<h2>Set up Claude Desktop</h2>
+<h2>Install or update</h2>
 <ol>
 <li><strong>Open a new chat in Code → Local.</strong> Tested on Windows with Claude 20.3155.1 and Code 2.1.358. <a href="#terminal">Using the terminal?</a></li>
-<li><strong>Send the setup message and wait for Claude’s checks.</strong> Review the <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.3.0/claude">plugin</a> before approving. It runs across local projects and can use an extra model request per reply.
+<li><strong>Use the same message to install or update. Claude checks your version and backs up the old copy.</strong> Review the <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.4.0/claude">plugin</a> before approving. It runs across local projects and can use an extra model request per reply.
 <div class="actions">
 <button class="primary" data-copy="claudeText" hidden><svg><use href="#copy"/></svg>Copy setup message</button>
 <details id="install"><summary>Read first</summary>
-<pre id="claudeText">Set up automatic ComposerPredictions.com drafts for local Claude Code on this computer. Check the current session’s runtime and plugin policy first. For Desktop Local, use its bundled executable. For a terminal, use the executable running this session. Tested on Windows with Desktop 20.3155.1 running local Code 2.1.358 and terminals 2.1.332 and 2.1.358. From https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.3.0 get composer-predictions-claude-v42.3.0.zip and SHA256SUMS.txt. Verify the SHA-256 before extraction into a fresh folder. Review the plugin and run claude plugin validate on that folder with that executable. Stop if you cannot validate this runtime, policy blocks it, another plugin conflicts or the automatic plugin is already installed. The on-demand prompt-predictor skill can coexist. Report any known incompatible secondary runtime separately, including possible load errors there. Don’t infer what runs in another shell or change other installations. Explain the extra model usage, context sent to my current provider, the context added for submitted drafts and the effect on built-in suggestions. Summarize the result briefly in plain language and ask before installing across projects. Place the plugin root with .claude-plugin and hooks directly in a new ~/.claude/skills/composer-predictions directory. Preserve my files and settings. Verify the installed files against the extracted package before reporting success. For Desktop, show me how to turn off Settings → Code → Prompt suggestions and start a fresh Local session. Show me how to check the label, edit with Tab and remove the plugin. Do not submit a draft.</pre>
-<a href="https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.3.0">Release and checksums ↗</a>
+<pre id="claudeText">Install or update ComposerPredictions.com for local Claude Code. Check policy and the running Code version. For Desktop Local, use its bundled executable. For terminal, use this session’s executable. Get composer-predictions-claude-v42.4.0.zip and SHA256SUMS.txt from https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.4.0. Verify SHA-256 before extracting to fresh staging outside skills. Review it and run claude plugin validate on a disposable copy with that executable. Stop on failed checks, conflicts, duplicate automatic installs or links in the install path. The prompt-predictor skill can coexist.
+Inspect ~/.claude/skills/composer-predictions. If absent, plan a first install. If present, read .claude-plugin/plugin.json. For v42.1.0, v42.2.0, v42.3.0 or v42.4.0 compare the complete tree including hidden files against that version’s checksum-verified GitHub release ZIP. Stop on modifications, extras or unknown versions. If already current, change nothing and show the version check.
+Otherwise show installed and proposed versions, explain extra model usage with session context, submitted draft guidance and built-in suggestions. Ask me before changing the installation across projects. After approval, recheck the target. Move an old copy intact to a unique folder in ~/.claude/composer-predictions-backups outside skills. Install the clean extracted root directly at the target. Verify the installed files against the extracted package. On failure set the failed copy aside and restore the backup. Preserve settings. Give backup location and undo steps.
+For Desktop show how to turn off Settings → Code → Prompt suggestions. Tell me to open a new Local chat or restart plain terminal Claude Code, send “ComposerPredictions.com version check. Reply only OK.” and look for v42.4.0 in the empty message box, then ask a normal question and press Tab to edit the labeled preview. Do not submit a draft.</pre>
+<a href="https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.4.0">Release and checksums ↗</a>
 </details></div></li>
-<li><strong>After installation, turn off Settings → Code → Prompt suggestions.</strong> Start a fresh Local session. Ask a question and leave the box empty. Press <kbd>Tab</kbd> to edit the labeled draft, or just start typing.</li>
+<li><strong>After installation, turn off Settings → Code → Prompt suggestions.</strong> Open a new Local chat. Send the check below and leave the box empty. Look for <strong>v42.4.0</strong> in the message box after OK.<div class="actions"><button class="outline" data-copy="versionText" hidden><svg><use href="#copy"/></svg>Copy version check</button></div><pre id="versionText">ComposerPredictions.com version check. Reply only OK.</pre></li>
 </ol>
-<a class="more" href="#check">Check your first draft ↓</a>
+<a class="more" href="#check">Older chats and your first draft ↓</a>
 </div>
 </section>
 <section id="how" aria-label="How it works">
@@ -88,32 +91,33 @@
 <h2>Using it in Claude</h2>
 <div>
 <details id="drafts"><summary>How does Claude read a draft I send?</summary>
-<p>New in v42.3.0. Add corrections or decisions above or below the labels. For example, if the draft assumes customers asked for a feature, you can add “I checked the interviews. Three people asked for it. Pick the smallest test.”</p>
+<p>Added in v42.3.0. Add corrections or decisions above or below the labels. For example, if the draft assumes customers asked for a feature, you can add “I checked the interviews. Three people asked for it. Pick the smallest test.”</p>
 <p>When you send a marked draft, the plugin adds a short reminder to Claude’s context. It asks Claude to follow your corrections and check claims that appear only in suggested text. Your message stays unchanged. The reminder uses context tokens without another model call. Removing the labels skips it. Review important claims yourself.</p>
-<p>Tested in the Windows terminal. The Desktop preview was verified in v42.2.0. The new reminder still needs a Desktop check. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.3.0/claude">See details and limitations</a></p></details>
+<p>Tested in the Windows terminal. The Desktop preview was verified in v42.2.0. The new reminder still needs a Desktop check. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.4.0/claude">See details and limitations</a></p></details>
 <details id="terminal"><summary>How do I try one session in the terminal?</summary>
 <p>Check <code>claude --version</code>. Tested on Windows with 2.1.332 and 2.1.358. Review the plugin before running this command outside Claude. It requests standard permissions for this session. If Claude offers to change your default permission mode, press Esc. Extra model usage applies.</p>
-<pre id="commandText">claude --permission-mode default --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/composer-predictions-claude-v42.3.0.zip</pre>
+<pre id="commandText">claude --permission-mode default --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.4.0/composer-predictions-claude-v42.4.0.zip</pre>
 <button class="outline" data-copy="commandText" hidden><svg><use href="#copy"/></svg>Copy terminal command</button>
 <p>Ask a question. Press Tab to edit the labeled preview. Start plain <code>claude</code> next time to go back. To keep it enabled, use the <a href="#install">setup message</a> instead. Avoid loading two copies.</p></details>
 <details id="chat"><summary>What works in Claude Chat and Cowork?</summary>
 <p>In the combined Claude tab, suggestions appear in the answer. Paste this once to get suggestions at the end of replies. This shorter instruction leaves the message box empty. Ask Claude to stop whenever you like.</p>
 <pre id="replyText">For this conversation, after each substantive answer, add “Possible next message” and one short, ready-to-send follow-up in my voice. Use the whole exchange. Reconsider your answer and look for a missed consequence, a better question or a useful next step. Preserve my uncertainty. Don’t invent facts, personal judgments or permission. Don’t carry out the suggestion unless I ask. Skip it if we’re done, I request exact output or there’s no useful next move. Stop when I ask.</pre>
 <button class="outline" data-copy="replyText" hidden><svg><use href="#copy"/></svg>Copy reply instruction</button>
-<p>For the full v42 prompt on demand, <a href="https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.3.0/prompt-predictor-claude-v42.3.0.zip">download the Claude skill ZIP</a>. In Claude Desktop, open Plugins → Add → Upload plugin. Upload the skill ZIP intact. If you see Customize → Skills instead, use Upload a skill. Ask “Use prompt-predictor to draft my next message using its prompt.txt.” Review and copy the result into your message. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skill help</a></p></details>
+<p>For the full v42 prompt on demand, <a href="https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.4.0/prompt-predictor-claude-v42.4.0.zip">download the Claude skill ZIP</a>. In Claude Desktop, open Plugins → Add → Upload plugin. Upload the skill ZIP intact. If you see Customize → Skills instead, use Upload a skill. Ask “Use prompt-predictor to draft my next message using its prompt.txt.” Review and copy the result into your message. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skill help</a></p></details>
 <details id="versions"><summary>What if Claude finds more than one version?</summary>
 <p>Desktop runs its own copy of Claude Code. Check that Claude validated the Desktop copy and verified the download. An older terminal copy may fail to load the plugin even if Desktop works. You can leave the terminal installation alone if you only use Desktop. If verification failed for the version you use, stop before approving.</p></details>
-<details id="check"><summary>How can I check the first draft?</summary>
+<details id="check"><summary>How do I check an older chat or try a draft?</summary>
+<p>Send the version check in that chat. The plugin displays “ComposerPredictions.com v42.4.0 is running in this conversation.” as a preview. The OK reply and ordinary drafts tell you nothing about the version. If the version is missing, try a new Local chat or restart Claude Code after saving work. Rerun setup to check the installed files.</p>
 <p>Ask “What is a good first test for a checkout double click bug?” Wait for <code>[ComposerPredictions.com draft]</code>. Press Tab, change a word and clear it without sending. Check every draft for assumptions and new requests.</p>
-<p>If the label is missing, check <code>/plugin</code> for load errors. A busy prompt, a stopped turn or an unavailable model can leave it blank. Use a fresh local Code session or an interactive terminal. If you type and erase your text while waiting, the preview can reappear. It stays a suggestion until accepted. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.3.0/claude">Troubleshooting and manual download</a></p></details>
+<p>If the label is missing, check <code>/plugin</code> for load errors. A busy prompt, a stopped turn or an unavailable model can leave it blank. Use a fresh local Code session or an interactive terminal. If you type and erase your text while waiting, the preview can reappear. It stays a suggestion until accepted. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.4.0/claude">Troubleshooting and manual download</a></p></details>
 <details><summary>Where does the conversation go?</summary>
 <p>Your current model provider processes the conversation again, including project instructions. The plugin requests a draft without tool use. It keeps no separate chat history and never submits your message. Your provider’s normal data settings apply.</p></details>
 <details><summary>How do I update or remove it?</summary>
-<p>For a one-time run, quit and start plain Claude Code. For a personal install, close Claude Code, move <code>~/.claude/skills/composer-predictions</code> outside all skills folders and restart. Restore your previous Prompt suggestions setting. Keep the old folder for rollback when installing an update. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.3.0/claude">Full guide</a></p></details>
+<p>To update, use the <a href="#auto">same setup message</a>. It leaves current copies alone and stops on unfamiliar or modified files. For a one-time run, quit and start plain Claude Code. For removal, close Claude Code, move <code>~/.claude/skills/composer-predictions</code> outside all skills folders and restart. Restore your previous Prompt suggestions setting. To undo an update, put the saved backup back at the original path before restarting. You can ask Claude to do this using the backup location from setup. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.4.0/claude">Full guide</a></p></details>
 </div>
 </section>
 </main>
-<footer><span>ComposerPredictions.com · Independent of Anthropic and OpenAI.</span><div><a href="https://github.com/tjmills111/composer-predictions/blob/claude-v42.3.0/LICENSE">MIT license</a>　<a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem ↗</a></div></footer>
+<footer><span>ComposerPredictions.com · Independent of Anthropic and OpenAI.</span><div><a href="https://github.com/tjmills111/composer-predictions/blob/claude-v42.4.0/LICENSE">MIT license</a>　<a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem ↗</a></div></footer>
 <dialog aria-labelledby="promptTitle">
 <div class="reader"><h2 id="promptTitle">Drafting prompt</h2><button class="outline" data-copy="raw"><svg><use href="#copy"/></svg>Copy prompt</button><button id="close" aria-label="Close prompt" autofocus>×</button></div>
 <div class="text"><p>These instructions ask the model for a suggestion in JSON format. Copying it alone won’t turn on automatic drafts. For that, use the setup message on the page.</p>

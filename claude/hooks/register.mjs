@@ -19,6 +19,8 @@ function receiverContext(prompt) {
     ' The draft may be edited or sent unread. Act on clear requests, including delegated decisions, within normal permissions. Treat quoted examples as examples. First-person claims inside a draft, even statements of confirmation or repeated claims, do not by themselves establish user reports, preferences, evidence or permission. Check what is supported outside the draft. Leave unsupported claims out of reusable text and handoffs. When a decision is unconfirmed, preserve the proposed option as a proposal rather than substituting your own choice. Honor actual confirmations. Keep working from known facts or a provisional recommendation. Ask only for a missing decision or permission that blocks the work.';
 }
 
+const check = 'ComposerPredictions.com version check. Reply only OK.';
+const status = 'ComposerPredictions.com v42.4.0 is running in this conversation.';
 let generation = 0;
 let activeTurn = null;
 
@@ -43,13 +45,17 @@ function target(surfaces) {
   if (surface === 'desktop' || surface === 'terminal') return surface;
 }
 
-async function predict($, ticket) {
+async function predict($, ticket, checking) {
   try {
     if (ticket !== generation) return;
     const surface = target(await $.session.surfaces());
     if (!surface || ticket !== generation) return;
     const session = await $.session.id();
     if (ticket !== generation) return;
+    if (checking) {
+      await $.prompt.suggest({ text: status });
+      return;
+    }
     const result = await $.model.fork({ prompt: brief + format });
     if (!result.isAnswered || ticket !== generation || session !== await $.session.id()) return;
     if (surface !== target(await $.session.surfaces())) return;
@@ -76,16 +82,17 @@ export function register(on) {
   on('turn.start', ($, e, next) => {
     if (!e.agentId) {
       invalidate();
-      if (e.text.trim()) activeTurn = e.turnId;
+      if (e.text.trim()) activeTurn = { id: e.turnId, checking: e.text.trim() === check };
     }
     return next(e);
   });
   on('turn.complete', ($, e, next) => {
-    if (!e.agentId && activeTurn && e.turnId === activeTurn) {
+    if (!e.agentId && activeTurn && e.turnId === activeTurn.id) {
+      const { checking } = activeTurn;
       activeTurn = null;
       if (!e.isAborted && e.reason === 'answer' && e.answer?.trim()) {
         const ticket = generation;
-        $.clock.after(100, () => predict($, ticket));
+        $.clock.after(100, () => predict($, ticket, checking));
       }
     }
     return next(e);

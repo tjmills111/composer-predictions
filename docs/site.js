@@ -30,6 +30,7 @@ reader.onclose = () => {
 };
 
 const feedback = {
+  versionText: 'Version check copied. Send it in the chat you want to check.',
   commandText: 'Command copied. Run it in a terminal outside Claude.',
   claudeText: 'Setup message copied. Paste it into Claude Code.',
   autoText: 'Setup message copied. Paste it into a local Codex chat.',
