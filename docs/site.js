@@ -29,6 +29,15 @@ reader.onclose = () => {
   if (location.hash === '#prompt') history.replaceState(null, '', location.pathname + location.search);
 };
 
+// The headline works like a draft. Accepting it only changes how it looks here.
+const accept = byId('accept');
+accept.hidden = false;
+accept.onclick = () => {
+  const on = accept.closest('.box').classList.toggle('accepted');
+  accept.setAttribute('aria-pressed', on);
+  if (on) announce('That’s all Tab does. You still edit it and send it yourself.');
+};
+
 const feedback = {
   commandText: 'Command copied. Run it in a terminal outside Claude.',
   claudeText: 'Setup message copied. Paste it into Claude Code.',

@@ -3,125 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
-<meta name="description" content="After Codex replies, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in your message box. Press Tab to edit or type your own.">
+<meta name="theme-color" content="#e9ecf0">
+<meta name="description" content="After Codex replies, a second AI pass looks for what you both missed and drafts your next message. Press Tab to edit it, or just start typing.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>ComposerPredictions.com — The question you didn’t ask.</title>
+<title>ComposerPredictions.com | The question you didn’t ask.</title>
 <link rel="canonical" href="https://composerpredictions.com/">
 <meta property="og:site_name" content="ComposerPredictions.com">
-<meta property="og:title" content="ComposerPredictions.com — The question you didn’t ask.">
-<meta property="og:description" content="After Codex replies, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in your message box. Press Tab to edit or type your own.">
+<meta property="og:title" content="The question you didn’t ask.">
+<meta property="og:description" content="After Codex replies, a second AI pass looks for what you both missed and drafts your next message. Press Tab to edit it, or just start typing.">
 <meta property="og:url" content="https://composerpredictions.com/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://composerpredictions.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A message box with a suggestion waiting in gray. It reads, The question you didn’t ask.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=questions1">
-<script src="site.js?v=42.2c" defer></script>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=tab1">
+<script src="site.js?v=tab1" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
-<symbol id="arrow" viewBox="0 0 32 24"><path d="M1 12h29m-6-6 6 6-6 6"/></symbol>
 </svg>
-<header>
-<a class="brand" href="./"><img src="mark.svg" alt="" width="32" height="32">ComposerPredictions.com</a>
+<header class="wrap">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">ComposerPredictions.com</a>
 <nav aria-label="Main">
-<a href="prompt.txt" id="prompt">View prompt</a>
-<button data-copy="raw" class="outline" hidden><svg><use href="#copy"/></svg>Copy prompt</button>
-<a href="https://github.com/tjmills111/composer-predictions">GitHub <svg><use href="#external"/></svg></a>
+<a href="prompt.txt" id="prompt">Read the prompt</a>
+<button data-copy="raw" hidden>Copy prompt</button>
+<a href="https://github.com/tjmills111/composer-predictions">GitHub</a>
 </nav>
 </header>
 <main>
-<div class="hero" id="setup">
-<section class="opening">
-<div class="intro">
-<div class="platform" role="navigation" aria-label="Choose your app"><a href="./" aria-current="page">Codex</a><a href="claude/">Claude</a></div>
-<div class="label">Windows 11 <span>·</span> Experimental <span>·</span> v42.2</div>
-<h1>The question<br><em>you didn’t ask.</em></h1>
-<p class="lead">After Codex replies, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in your message box. Press <kbd>Tab</kbd> to edit or type your own.</p>
-<div class="choices"><a class="jump" href="#auto">Set up drafts ↓</a><a href="personalize/">Personalize my drafts →</a></div>
+<section class="wrap" id="setup">
+<div class="box">
+<h1 class="ghost">The question you didn’t ask.</h1> <button class="tab" id="accept" aria-pressed="false" aria-label="Tab. Accept the suggestion" hidden>Tab</button>
+<div class="tools" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></div>
 </div>
-<div id="auto">
-<h2>Set up automatic drafts</h2>
-<ol>
-<li><strong>Paste this into a local Codex chat.</strong>
-<div class="actions">
-<button class="primary" data-copy="autoText" hidden><svg><use href="#copy"/></svg>Copy setup message</button>
-<details id="setupMessage"><summary>Read first</summary>
-<pre id="autoText">Help me set up ComposerPredictions.com inline drafts. Check Windows 11 and the x64 OpenAI.Codex package 26.1218.6710.0 first. Stop for unsupported builds or an existing installation. Help me confirm Show predictions and GPT-6.3 Astra access. Get composer-predictions-v42.2.zip and SHA256SUMS.txt from https://github.com/tjmills111/composer-predictions/releases/tag/v42.2 and verify the checksum before extracting to a new permanent local folder. Review the code and windows/README.md. Run Check and stop on errors. Explain local debugging and possible model usage. Ask before installing the shortcut. Offer the optional receiver text from GUIDE.md for review. Never change instructions without separate approval. Preserve files and security settings. Before I quit, show me how to pin and reopen the shortcut, then test for the label in the first window with a fresh local chat, Plan mode off and the message box empty. No automatic fallback installs.</pre>
-<a href="https://github.com/tjmills111/composer-predictions/releases/tag/v42.2">See the release on GitHub ↗</a>
-</details></div></li>
-<li><strong>Review and approve the shortcut.</strong> Codex checks compatibility first. Only use a trusted PC. The shortcut enables local debugging, which lets other software access your signed-in app.</li>
-<li><strong>Quit ChatGPT, including the tray icon.</strong> Reopen from Start using <strong>ChatGPT with ComposerPredictions.com</strong>. Pin it to Start and use it each time.</li>
-</ol>
-<a class="more" href="#check">Check your first draft ↓</a>
+<div class="pitch">
+<p class="lead">After Codex replies, a second AI pass rereads the conversation and looks for what you both missed. Its follow-up waits in gray in your message box. Press <kbd>Tab</kbd> to edit it, or just start typing.</p>
+<div class="start">
+<button class="key go" data-copy="autoText" hidden><svg><use href="#copy"/></svg>Copy Codex setup</button>
+<a class="key" href="claude/">Use it in Claude</a>
+<p class="fine">Free and open source. Codex on Windows 11. <a href="#auto">See the steps</a></p>
+</div>
 </div>
 </section>
-<section id="how" aria-label="How it works">
-<div class="flow">
-<div><svg viewBox="0 0 32 32"><path d="M4 6h24v17H14l-7 5v-5H4zM10 12h12M10 17h7"/></svg><small>First answer</small>Keep A</div>
-<svg viewBox="0 0 32 24"><use href="#arrow"/></svg>
-<div><svg viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="19" rx="5"/><path d="M8 12v9m4-7h11m-11 5h7"/></svg><small>Your draft</small>Who paid?</div>
-<svg viewBox="0 0 32 24"><use href="#arrow"/></svg>
-<div><svg viewBox="0 0 32 32"><path d="M4 4v23h24M10 21v-5m7 5V7m7 14V11"/></svg><small>After asking</small>Keep B</div>
+<section class="wrap flip" id="how">
+<h2>One follow-up can flip the answer</h2>
+<ol>
+<li>
+<div class="bars" role="img" aria-label="Signups. Ad A 200, ad B 100."><div class="win"><b>200</b><span>signups</span><i class="h100">A</i></div><div><b>100</b><span>signups</span><i class="h50">B</i></div></div>
+<div><h3>The AI answers</h3><p>“Keep A. Both ads cost $600, but A got 200 signups and B got 100.”</p></div>
+</li>
+<li>
+<p class="mini">How many of those signups became paying customers? <kbd>Tab</kbd></p>
+<div><h3>A draft shows up in your message box</h3><p>A second pass noticed that nobody checked who paid. You press Tab and send it.</p></div>
+</li>
+<li>
+<div class="bars" role="img" aria-label="Paying customers. Ad A 6, ad B 18."><div><b>6</b><span>paid</span><i class="h33">A</i></div><div class="win"><b>18</b><span>paid</span><i class="h100">B</i></div></div>
+<div><h3>The answer changes</h3><p>“I’d switch to B. It brought in 18 paying customers to A’s 6, for the same spend.”</p></div>
+</li>
+</ol>
+<p class="fine">Fictional example.</p>
+</section>
+<section class="wrap story">
+<div>
+<h2>It caught this while I was building it</h2>
+<p>I was adding Claude support. The AI told me the desktop app wasn’t supported.</p>
+<p>The draft asked whether it had checked, or just gotten the terminal version working and stopped there. It turned out our own plugin was the thing blocking it. Desktop support went live that night.</p>
 </div>
 <figure>
-<div class="window">
-<div class="titlebar"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></svg><span>Choosing an ad</span><span aria-hidden="true">−　 □　 ×</span></div>
-<div class="chat">
-<p class="user">Based on the campaign report, which ad should we keep?</p>
-<p>Keep A. Both ads cost $600, but A got 200 signups and B got 100.</p>
-<div class="tools" aria-hidden="true"><svg><use href="#copy"/></svg><svg viewBox="0 0 24 24"><path d="M6 10H2v11h4zm0 0 5-5V2h2q3 0 1 7h6q2 0 1 4l-2 7H6"/></svg><svg viewBox="0 0 24 24"><path d="M6 10H2v11h4zm0 0 5-5V2h2q3 0 1 7h6q2 0 1 4l-2 7H6"/></svg></div>
-<div class="composer">
-<p>[ComposerPredictions.com draft] How many of those signups became paying customers?</p>
-<p>[End ComposerPredictions.com draft] <kbd>Tab</kbd></p>
-<div class="toolbar" aria-hidden="true"><span>＋</span><span>Default permissions ﹀</span><span>Medium ﹀</span><b>↑</b></div>
+<div class="app">
+<table><tr><td>Automatic predictions in Claude Code terminal</td><td>Verified</td></tr><tr><td>Automatic insertion in Claude Desktop and web chat</td><td>Not supported yet</td></tr></table>
+<p class="draft">[Prompt Predictor draft] Dig into the Claude Desktop app specifically. The automatic prediction appearing in the message box is the whole point of this product. You said Desktop isn’t supported yet, but did you establish that Claude can’t do it there, or did you build and verify the terminal version and stop there? I noticed the plugin itself explicitly checks for a terminal before generating a draft. … <kbd>Tab</kbd></p>
+<p class="later">Later in the same chat</p>
+<p><strong>It works in Claude Desktop.</strong> I built it, tested it in your actual app, and published it.</p>
+<p>My earlier conclusion about Desktop was premature. The terminal-only check in our plugin was preventing a capability Claude already supported.</p>
 </div>
-</div>
-</div>
-<figcaption><span><small class="label">After you send the draft</small>“I’d switch to B. It brought in 18 paying customers to A’s 6, for the same spend.”<small>Fictional Codex example. The gray text is the suggested follow-up.</small></span></figcaption>
+<figcaption>Real Codex conversation from December 2026, trimmed and redrawn for this page. I was running my personal build, which still uses the old name.</figcaption>
 </figure>
 </section>
+<section class="setup" id="auto">
+<div class="wrap">
+<div class="setup-head"><h2>Set it up in Codex</h2>
+<div class="switch" role="navigation" aria-label="Choose your app"><a class="key small" href="./#auto" aria-current="page">Codex</a><a class="key small" href="claude/">Claude</a></div></div>
+<div class="setup-body">
+<ol class="steps">
+<li><h3>Paste this into a local Codex chat</h3>
+<p>Codex checks your PC, verifies the files and walks you through it.</p>
+<div class="copyline">
+<button class="key go" data-copy="autoText" hidden><svg><use href="#copy"/></svg>Copy setup message</button>
+<details id="setupMessage"><summary>Read it first</summary>
+<pre id="autoText">Help me set up ComposerPredictions.com inline drafts. Check Windows 11 and the x64 OpenAI.Codex package 26.1218.6710.0 first. Stop for unsupported builds or an existing installation. Help me confirm Show predictions and GPT-6.3 Astra access. Get composer-predictions-v42.2.zip and SHA256SUMS.txt from https://github.com/tjmills111/composer-predictions/releases/tag/v42.2 and verify the checksum before extracting to a new permanent local folder. Review the code and windows/README.md. Run Check and stop on errors. Explain local debugging and possible model usage. Ask before installing the shortcut. Offer the optional receiver text from GUIDE.md for review. Never change instructions without separate approval. Preserve files and security settings. Before I quit, show me how to pin and reopen the shortcut, then test for the label in the first window with a fresh local chat, Plan mode off and the message box empty. No automatic fallback installs.</pre>
+<a href="https://github.com/tjmills111/composer-predictions/releases/tag/v42.2">See the release on GitHub</a>
+</details></div></li>
+<li><h3>Approve the shortcut</h3><p>Codex asks before it adds anything. This is the step to read carefully, because it turns on local debugging. <strong>Before you start</strong> explains the risk.</p></li>
+<li><h3>Quit ChatGPT and open the new shortcut</h3><p>Quit from the tray icon too. Then open <strong>ChatGPT with ComposerPredictions.com</strong> from Start. Pin it, and use it each time you want drafts.</p></li>
+<li><h3>Ask something and wait for the gray text</h3><p>Start a fresh local chat with Plan mode off and leave the message box empty after the reply. It looks like this.</p>
+<p class="mini sample">[ComposerPredictions.com draft] What should happen if someone clicks the button twice? [End ComposerPredictions.com draft] <kbd>Tab</kbd></p>
+<p><a href="#check">Nothing showed up?</a></p></li>
+</ol>
+<aside class="know"><h3>Before you start</h3>
+<ul>
+<li><strong>One exact version of Windows ChatGPT</strong>Windows 11 and the x64 desktop build 26.1218.6710.0. Other builds are blocked until I’ve checked them.</li>
+<li><strong>The right account settings</strong>Show predictions turned on and access to GPT-6.3 Astra.</li>
+<li><strong>A PC you trust</strong>The shortcut turns on local debugging. While it’s running, other software on your PC could read or control your signed-in app.</li>
+<li><strong>A bit of usage</strong>The tool is free and needs no API key. Each draft is an extra model request that may count toward your plan.</li>
+<li><strong>It’s experimental</strong>I run my own build of this. The public setup has only been simulated so far, and nobody has confirmed a visible draft on a second PC.</li>
+<li><a href="#reply">Try it with no install</a></li>
+</ul></aside>
 </div>
-<section class="limitations">
-<div><h2>What you need</h2><p>Windows 11, x64 ChatGPT desktop build <strong>26.1218.6710.0</strong>, local Codex chats, <strong>Show predictions</strong> enabled and GPT-6.3 Astra access. <a href="#reply">Try it without the shortcut</a></p></div>
-<div><h2>What it costs</h2><p>Free and open source. Built-in predictions are included for eligible accounts. Our custom drafts make a separate request that may count toward your usage. No separate API key.</p></div>
+</div>
 </section>
-<section class="faq">
-<h2>Using it in Codex</h2>
+<section class="wrap yours">
+<div><h2>Make the drafts sound like you</h2><p>Pick the kind of follow-up you’d actually send. You get a short prompt that lets your own AI work out the rest from an example you choose.</p></div>
+<a class="key" href="personalize/">Personalize my drafts</a>
+</section>
+<section class="wrap faq">
+<h2>Questions</h2>
 <div>
-<details id="check" open><summary>How do I know it’s working?</summary>
-<p>Check Settings → General → Composer → Show predictions. Launch from the shortcut. In the first window, start a fresh local chat with Plan mode off. Ask <em>“How would you test a checkout button?”</em> Leave the message box empty after the reply. Look for <code>[ComposerPredictions.com draft]</code> in gray. Press <kbd>Tab</kbd> to edit. Review before sending.</p>
-<p>Plan mode and temporary chats skip custom drafts. You may see a draft when returning to a chat, or a built-in prediction if the chat hasn’t loaded. A normal built-in prediction won’t have the label. If it’s missing, see the <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#verify">Windows checks</a>. <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#first-run">Run the first-use check</a> to tell a generated draft from one that actually appeared. The public flow has been simulated. A visible draft on a second PC is still unverified.</p></details>
-<details id="reply"><summary>Can I get follow-ups without the shortcut?</summary>
-<p>Yes, in the reply itself. Paste this into a chat once. The same assistant will suggest what to ask next at the end of its answers. It won’t put gray text in the message box or run the separate v42 predictor. No installation or debugging access needed.</p>
+<details id="check"><summary>How do I know it’s working?</summary>
+<p>In Settings, open General, then Composer, and turn on Show predictions. Launch from the shortcut. In the first window, start a fresh local chat with Plan mode off and ask “How would you test a checkout button?” Leave the message box empty after the reply. Look for <code>[ComposerPredictions.com draft]</code> in gray. Press <kbd>Tab</kbd> to edit and review it before sending.</p>
+<p>A suggestion without that label is the app’s own. Plan mode and temporary chats skip custom drafts. If it’s missing, go through the <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#verify">Windows checks</a> or the <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#first-run">first-use check</a>.</p>
+</details>
+<details id="reply"><summary>Can I try it without installing anything?</summary>
+<p>Yes, in a simpler form. Paste this into any chat and the same assistant will suggest your next message at the end of its answers. It won’t fill your message box, and it isn’t the separate second pass.</p>
 <pre id="replyText">For this conversation, after each substantive answer, add “Possible next message” and one short, ready-to-send follow-up in my voice. Use the whole exchange. Reconsider your answer and look for a missed consequence, a better question or a useful next step. Preserve my uncertainty. Don’t invent facts, personal judgments or permission. Don’t carry out the suggestion unless I ask. Skip it if we’re done, I request exact output or there’s no useful next move. Stop when I ask.</pre>
-<button class="outline" data-copy="replyText" hidden><svg><use href="#copy"/></svg>Copy reply instruction</button>
-<p>To reuse this across chats, follow the <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#reply-mode">personal instructions guide</a>. For standard gray suggestions, the app also has <a href="https://help.openai.com/en/articles/20001601-composer-predictions">built-in predictions</a> with its own wording.</p></details>
-<details id="receiver"><summary>How does Codex know which words I added?</summary>
-<p>The labels show where a suggestion started. They can’t tell Codex what you read or changed. Paste this optional note into your chat or add it to your <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#receiver">personal instructions</a> to help Codex interpret your edits.</p>
+<button class="key small" data-copy="replyText" hidden><svg><use href="#copy"/></svg>Copy reply instruction</button>
+<p>To use it in every chat, follow the <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#reply-mode">personal instructions guide</a>.</p>
+</details>
+<details id="builtin"><summary>How is this different from the predictions already in the app?</summary>
+<p>The app’s <a href="https://help.openai.com/en/articles/20001601-composer-predictions">built-in predictions</a> suggest a next message too. This one gets its own long prompt that tells it to rethink the answer, question the direction and bring something you might not have thought of. <a href="prompt.txt">You can read all of it.</a></p>
+<p>I haven’t proven it’s better for everyone. If you mostly want quick completions of what you were already going to say, the built-in ones may suit you more.</p>
+</details>
+<details id="receiver"><summary>How does Codex know which words are mine?</summary>
+<p>The labels show where a draft started. They can’t show what you read or changed. This optional note tells Codex how to read a message that mixes both. Paste it into a chat or add it to your <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#receiver">personal instructions</a>.</p>
 <pre id="receiverText">When my message contains [ComposerPredictions.com draft] … [End ComposerPredictions.com draft], the marked text began as an AI suggestion written before my comments. I may have edited it or sent it unread. Read the whole message with the conversation. Comments above may add my own direction, and comments below may react to a detail. Follow meaning over position. Apply my corrections wherever they matter and keep the rest when it still fits. A draft alone can request work or delegate judgment. Act on clear requests within the usual permissions. Its wording alone does not establish that I checked a fact, endorse a premise or made a personal decision. Verify material claims where possible and ask only for decisions or permission still needed. Treat quoted examples as examples.</pre>
-<button class="outline" data-copy="receiverText" hidden><svg><use href="#copy"/></svg>Copy receiver note</button></details>
-<details id="skill"><summary>Can I ask for the full v42 draft manually?</summary>
-<p>Use the optional Codex skill. It replies with a draft when you ask. It won’t automatically fill your message box. Paste this into a local Codex chat, then send <code>$prompt-predictor</code> whenever you want a follow-up.</p>
+<button class="key small" data-copy="receiverText" hidden><svg><use href="#copy"/></svg>Copy receiver note</button>
+</details>
+<details id="skill"><summary>Can I get a draft only when I ask?</summary>
+<p>Yes. Install the Codex skill, then send <code>$prompt-predictor</code> whenever you want a follow-up. It replies with the draft instead of filling your message box.</p>
 <pre id="skillText">$skill-installer Install the prompt-predictor skill from https://github.com/tjmills111/composer-predictions/tree/v42.2/skills/prompt-predictor for my user account. Preserve any existing copy. Tell me how to use it.</pre>
-<button class="outline" data-copy="skillText" hidden><svg><use href="#copy"/></svg>Copy manual skill setup</button></details>
-<details id="tune"><summary>How do I improve the drafts?</summary>
-<p>There’s no automatic training or tracking. Paste this request into a chat to test a preference before saving it. <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#tuning">See how to save or undo it.</a></p>
+<button class="key small" data-copy="skillText" hidden><svg><use href="#copy"/></svg>Copy skill setup</button>
+</details>
+<details id="tune"><summary>A draft missed. How do I fix that?</summary>
+<p>Nothing trains on you automatically. Paste this into a chat to work out one preference and test it before you save it. <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md#tuning">How to save or undo it</a></p>
 <pre id="tuneText">Help me improve my ComposerPredictions.com drafts using only examples I choose here. Ask for a draft that missed, what I wanted instead and one ordinary example that worked. Compare what sending each draft would actually cause. Propose one short preference and show a before and after for both cases, including any downside. Keep the original if the change makes the good case worse. Don’t infer approval from sending a draft. Don’t read other chats or save anything yet. If I approve a Windows preference, follow the release’s preferences instructions, keep a backup, and help me verify it in a fresh chat and undo it.</pre>
-<button class="outline" data-copy="tuneText" hidden><svg><use href="#copy"/></svg>Copy tuning request</button></details>
+<button class="key small" data-copy="tuneText" hidden><svg><use href="#copy"/></svg>Copy tuning request</button>
+</details>
 <details><summary>Where do my chats go?</summary>
-<p>Drafts use the conversation through your signed-in account. Your provider’s usual data settings apply. This site receives no chats and runs no analytics. The Windows tool keeps an account hash and optional preferences locally. Recent drafts and status stay in memory. It keeps no separate chat history.</p>
-<p>While the shortcut is running, other software on your PC could read or control the signed-in app through a local debugging port. Avoid shared devices. <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#before-you-start">Review the details</a> before enabling it.</p></details>
+<p>To your AI provider, through the account you’re already signed in to. This site receives no chats and runs no analytics. The Windows tool keeps an account hash and your optional preferences on your PC. Recent drafts stay in memory, and there’s no separate chat history.</p>
+<p>The local debugging port is the real tradeoff. <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#before-you-start">Read the details</a> before you turn it on, and don’t use it on a shared computer.</p>
+</details>
 <details><summary>How do I turn it off or update it?</summary>
-<p>Fully quit ChatGPT and reopen it normally to stop automatic drafts. An unreviewed app build stops the custom launcher before it opens local debugging. Keep app updates on and use ChatGPT normally. Check for a compatible release here. Keep your old release folder for rollback. See <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#remove-or-update">Windows updates and removal</a> or <a href="https://github.com/tjmills111/composer-predictions#update-or-remove">manual skill updates</a>.</p></details>
+<p>Quit ChatGPT fully and open it the normal way. That’s it. If the app updates to a build I haven’t reviewed, the shortcut stops before opening the debugging port, so keep updates on and use ChatGPT normally until there’s a new release here.</p>
+<p>See <a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#remove-or-update">Windows updates and removal</a> or <a href="https://github.com/tjmills111/composer-predictions#update-or-remove">manual skill updates</a>.</p>
+</details>
 </div>
 </section>
 </main>
-<footer><span>ComposerPredictions.com · Independent project, unaffiliated with OpenAI or Anthropic.</span><div><a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/LICENSE">MIT license</a>　<a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem ↗</a></div></footer>
+<footer><div class="wrap"><span>Free and open source. Not affiliated with OpenAI or Anthropic.</span><nav aria-label="Project"><a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/LICENSE">MIT license</a><a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem</a></nav></div></footer>
 <dialog aria-labelledby="promptTitle">
-<div class="reader"><h2 id="promptTitle">Drafting prompt</h2><button class="outline" data-copy="raw"><svg><use href="#copy"/></svg>Copy prompt</button><button id="close" aria-label="Close prompt" autofocus>×</button></div>
-<div class="text"><p>These instructions ask the model for a suggestion in JSON format. Copying it alone won’t turn on automatic drafts. For that, use the setup message on the page.</p>
+<div class="reader"><h2 id="promptTitle">The drafting prompt</h2><button class="key small" data-copy="raw"><svg><use href="#copy"/></svg>Copy prompt</button><button id="close" aria-label="Close prompt" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="text"><p>This is the whole thing. Copying it alone won’t turn on automatic drafts. Use the setup message on the page for that.</p>
 <pre id="raw" tabindex="0"></pre></div>
 <div role="status"></div>
 </dialog>

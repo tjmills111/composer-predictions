@@ -30,7 +30,10 @@
 !/docs/CNAME
 !/docs/robots.txt
 !/docs/sitemap.xml
-!/docs/preview.png
+!/docs/og.png
+!/docs/fonts/
+!/docs/fonts/schibsted-grotesk.woff2
+!/docs/fonts/OFL.txt
 !/claude/
 !/claude/README.md
 !/claude/.claude-plugin/

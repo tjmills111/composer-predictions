@@ -2,7 +2,7 @@
 
 ## What ships
 
-The public source of truth is the reviewed, general-purpose [prompt](skills/prompt-predictor/prompt.txt). The [Codex skill](skills/prompt-predictor/SKILL.md) renders the suggestion as text. The experimental [Windows launcher](windows/README.md) uses the app’s bundled runtime, checks the app and module fingerprints and requests a structured suggestion. The [website](docs/index.html) is static and lives in `docs/` on the main branch. Its examples are fictional. Only the website folder is served by GitHub Pages.
+The public source of truth is the reviewed, general-purpose [prompt](skills/prompt-predictor/prompt.txt). The [Codex skill](skills/prompt-predictor/SKILL.md) renders the suggestion as text. The experimental [Windows launcher](windows/README.md) uses the app’s bundled runtime, checks the app and module fingerprints and requests a structured suggestion. The [website](docs/index.html) is static and lives in `docs/` on the main branch. Its ad example is fictional. The Claude Desktop exchange is a trimmed excerpt from a real build conversation and is labeled that way. The font is self-hosted under the [SIL Open Font License](docs/fonts/OFL.txt). `docs/og.png` is the link preview, so remake it if the headline changes. Only the website folder is served by GitHub Pages.
 
 No private repository checkout, user credentials, usage database, previous prompt archive or telemetry service is needed. Do not submit real conversations or local settings in issues, screenshots, tests or releases.
 

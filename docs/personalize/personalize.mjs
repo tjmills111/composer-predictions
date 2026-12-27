@@ -91,7 +91,10 @@ function init(){
       if (type === 'checkbox'){
         const title = document.createElement('strong');
         title.textContent = name;
-        text.append(title, example);
+        const draft = document.createElement('span');
+        draft.className = 'example';
+        draft.textContent = example;
+        text.append(title, draft);
       } else {
         text.textContent = name;
         input.checked = index === 0;

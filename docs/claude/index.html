@@ -3,116 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
-<meta name="description" content="After Claude Code replies, a second AI pass looks for a detail that could change the answer. It suggests a follow-up in the message box. Press Tab to edit or type your own.">
+<meta name="theme-color" content="#e9ecf0">
+<meta name="description" content="After Claude Code replies, a second AI pass looks for what you both missed and drafts your next message. Press Tab to edit it, or just start typing.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>ComposerPredictions.com — The question you didn’t ask. | Claude Code</title>
+<title>ComposerPredictions.com for Claude | The question you didn’t ask.</title>
 <link rel="canonical" href="https://composerpredictions.com/claude/">
 <meta property="og:site_name" content="ComposerPredictions.com">
-<meta property="og:title" content="ComposerPredictions.com — The question you didn’t ask.">
-<meta property="og:description" content="After Claude Code replies, a second AI pass looks for a detail that could change the answer. It suggests a follow-up in the message box. Press Tab to edit or type your own.">
+<meta property="og:title" content="The question you didn’t ask.">
+<meta property="og:description" content="After Claude Code replies, a second AI pass looks for what you both missed and drafts your next message. Press Tab to edit it, or just start typing.">
 <meta property="og:url" content="https://composerpredictions.com/claude/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://composerpredictions.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A message box with a suggestion waiting in gray. It reads, The question you didn’t ask.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=questions1">
-<script src="../site.js?v=c421" defer></script>
+<link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=tab1">
+<script src="../site.js?v=tab1" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
-<symbol id="arrow" viewBox="0 0 32 24"><path d="M1 12h29m-6-6 6 6-6 6"/></symbol>
 </svg>
-<header>
-<a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">ComposerPredictions.com</a>
+<header class="wrap">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">ComposerPredictions.com</a>
 <nav aria-label="Main">
-<a href="../prompt.txt" id="prompt">View prompt</a>
-<button data-copy="raw" class="outline" hidden><svg><use href="#copy"/></svg>Copy prompt</button>
-<a href="https://github.com/tjmills111/composer-predictions">GitHub <svg><use href="#external"/></svg></a>
+<a href="../prompt.txt" id="prompt">Read the prompt</a>
+<button data-copy="raw" hidden>Copy prompt</button>
+<a href="https://github.com/tjmills111/composer-predictions">GitHub</a>
 </nav>
 </header>
 <main>
-<div class="hero" id="setup">
-<section class="opening">
-<div class="intro">
-<div class="platform" role="navigation" aria-label="Choose your app"><a href="../">Codex</a><a href="./" aria-current="page">Claude</a></div>
-<div class="label">Claude Code <span>·</span> Desktop + terminal <span>·</span> v42.2.0</div>
-<h1>The question<br><em>you didn’t ask.</em></h1>
-<p class="lead">After Claude Code replies, a second AI pass looks for a detail that could change the answer. It suggests a follow-up in the message box. Press <kbd>Tab</kbd> to edit or type your own. <a href="#chat">Using Chat or Cowork?</a></p>
-<div class="choices"><a class="jump" href="#auto">Set up drafts ↓</a><a href="../personalize/#claude">Personalize my drafts →</a></div>
+<section class="wrap" id="setup">
+<div class="box">
+<h1 class="ghost">The question you didn’t ask.</h1> <button class="tab" id="accept" aria-pressed="false" aria-label="Tab. Accept the suggestion" hidden>Tab</button>
+<div class="tools" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></div>
 </div>
-<div id="auto">
-<h2>Set up Claude Desktop</h2>
-<ol>
-<li><strong>Open a new chat in Code → Local.</strong> Tested on Windows with Claude 20.3155.1 and Code 2.1.358. <a href="#terminal">Using the terminal?</a></li>
-<li><strong>Send the setup message and wait for Claude’s checks.</strong> Review the <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.2.0/claude">plugin</a> before approving. It runs across local projects and can use an extra model request per reply.
-<div class="actions">
-<button class="primary" data-copy="claudeText" hidden><svg><use href="#copy"/></svg>Copy setup message</button>
-<details id="install"><summary>Read first</summary>
-<pre id="claudeText">Set up automatic ComposerPredictions.com drafts for local Claude Code on this computer. Check the current session’s runtime and plugin policy first. For Desktop Local, use its bundled executable. For a terminal, use the executable running this session. Tested on Windows with Desktop 20.3155.1 running local Code 2.1.358 and terminals 2.1.332 and 2.1.358. From https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.2.0 get composer-predictions-claude-v42.2.0.zip and SHA256SUMS.txt. Verify the SHA-256 before extraction into a fresh folder. Review the plugin and run claude plugin validate on that folder with that executable. Stop if you cannot validate this runtime, policy blocks it, another plugin conflicts or the automatic plugin is already installed. The on-demand prompt-predictor skill can coexist. Report any known incompatible secondary runtime separately, including possible load errors there. Don’t infer what runs in another shell or change other installations. Explain the extra model usage, context sent to my current provider and effect on built-in suggestions. Summarize the result briefly in plain language and ask before installing across projects. Place the plugin root with .claude-plugin and hooks directly in a new ~/.claude/skills/composer-predictions directory. Preserve my files and settings. Verify the installed files against the extracted package before reporting success. For Desktop, show me how to turn off Settings → Code → Prompt suggestions and start a fresh Local session. Show me how to check the label, edit with Tab and remove the plugin. Do not submit a draft.</pre>
-<a href="https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.2.0">Release and checksums ↗</a>
-</details></div></li>
-<li><strong>After installation, turn off Settings → Code → Prompt suggestions.</strong> Start a fresh Local session. Ask a question and leave the box empty. Press <kbd>Tab</kbd> to edit the labeled draft, or just start typing.</li>
-</ol>
-<a class="more" href="#check">Check your first draft ↓</a>
+<div class="pitch">
+<p class="lead">After Claude Code replies, a second AI pass rereads the conversation and looks for what you both missed. Its follow-up waits in gray in your message box. Press <kbd>Tab</kbd> to edit it, or just start typing.</p>
+<div class="start">
+<button class="key go" data-copy="claudeText" hidden><svg><use href="#copy"/></svg>Copy Claude setup</button>
+<a class="key" href="../">Use it in Codex</a>
+<p class="fine">Free and open source. Claude Code on desktop or in a terminal. <a href="#auto">See the steps</a></p>
+</div>
 </div>
 </section>
-<section id="how" aria-label="How it works">
-<div class="flow">
-<div><svg viewBox="0 0 32 32"><path d="M4 6h24v17H14l-7 5v-5H4zM10 12h12M10 17h7"/></svg><small>First answer</small>Keep A</div>
-<svg viewBox="0 0 32 24"><use href="#arrow"/></svg>
-<div><svg viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="19" rx="5"/><path d="M8 12v9m4-7h11m-11 5h7"/></svg><small>Your draft</small>Who paid?</div>
-<svg viewBox="0 0 32 24"><use href="#arrow"/></svg>
-<div><svg viewBox="0 0 32 32"><path d="M4 4v23h24M10 21v-5m7 5V7m7 14V11"/></svg><small>After asking</small>Keep B</div>
+<section class="wrap flip" id="how">
+<h2>One follow-up can flip the answer</h2>
+<ol>
+<li>
+<div class="bars" role="img" aria-label="Signups. Ad A 200, ad B 100."><div class="win"><b>200</b><span>signups</span><i class="h100">A</i></div><div><b>100</b><span>signups</span><i class="h50">B</i></div></div>
+<div><h3>The AI answers</h3><p>“Keep A. Both ads cost $600, but A got 200 signups and B got 100.”</p></div>
+</li>
+<li>
+<p class="mini">How many of those signups became paying customers? <kbd>Tab</kbd></p>
+<div><h3>A draft shows up in your message box</h3><p>A second pass noticed that nobody checked who paid. You press Tab and send it.</p></div>
+</li>
+<li>
+<div class="bars" role="img" aria-label="Paying customers. Ad A 6, ad B 18."><div><b>6</b><span>paid</span><i class="h33">A</i></div><div class="win"><b>18</b><span>paid</span><i class="h100">B</i></div></div>
+<div><h3>The answer changes</h3><p>“I’d switch to B. It brought in 18 paying customers to A’s 6, for the same spend.”</p></div>
+</li>
+</ol>
+<p class="fine">Fictional example.</p>
+</section>
+<section class="wrap story">
+<div>
+<h2>It caught this while I was building it</h2>
+<p>I was adding Claude support. The AI told me the desktop app wasn’t supported.</p>
+<p>The draft asked whether it had checked, or just gotten the terminal version working and stopped there. It turned out our own plugin was the thing blocking it. Desktop support went live that night.</p>
 </div>
 <figure>
-<div class="window terminal">
-<div class="titlebar"><span>❯_</span><span>Claude Code</span><span aria-hidden="true">−　 □　 ×</span></div>
-<div class="chat">
-<p><b>❯</b> Based on the campaign report, which ad should we keep?</p>
-<p><b>●</b> Keep A. Both ads cost $600, but A got 200 signups and B got 100.</p>
-<div class="composer">
-<p>❯ [ComposerPredictions.com draft] How many of those signups became paying customers? [End ComposerPredictions.com draft]</p>
+<div class="app">
+<table><tr><td>Automatic predictions in Claude Code terminal</td><td>Verified</td></tr><tr><td>Automatic insertion in Claude Desktop and web chat</td><td>Not supported yet</td></tr></table>
+<p class="draft">[Prompt Predictor draft] Dig into the Claude Desktop app specifically. The automatic prediction appearing in the message box is the whole point of this product. You said Desktop isn’t supported yet, but did you establish that Claude can’t do it there, or did you build and verify the terminal version and stop there? I noticed the plugin itself explicitly checks for a terminal before generating a draft. … <kbd>Tab</kbd></p>
+<p class="later">Later in the same chat</p>
+<p><strong>It works in Claude Desktop.</strong> I built it, tested it in your actual app, and published it.</p>
+<p>My earlier conclusion about Desktop was premature. The terminal-only check in our plugin was preventing a capability Claude already supported.</p>
 </div>
-</div>
-</div>
-<figcaption><span><small class="label">After you send the draft</small>“I’d switch to B. It brought in 18 paying customers to A’s 6, for the same spend.”<small>Fictional Claude Code example. The terminal may shorten the preview.</small></span></figcaption>
+<figcaption>Real Codex conversation from December 2026, trimmed and redrawn for this page. I was running my personal build, which still uses the old name.</figcaption>
 </figure>
 </section>
+<section class="setup" id="auto">
+<div class="wrap">
+<div class="setup-head"><h2>Set it up in Claude</h2>
+<div class="switch" role="navigation" aria-label="Choose your app"><a class="key small" href="../#auto">Codex</a><a class="key small" href="./#auto" aria-current="page">Claude</a></div></div>
+<div class="setup-body">
+<ol class="steps">
+<li><h3>Open a new local chat in Code</h3><p>In Claude Desktop, choose Code, then Local. <a href="#terminal">Using the terminal instead?</a></p></li>
+<li><h3>Paste this and let Claude check everything</h3>
+<p>It verifies the download, reviews the <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.2.0/claude">plugin</a> with you and asks before installing.</p>
+<div class="copyline">
+<button class="key go" data-copy="claudeText" hidden><svg><use href="#copy"/></svg>Copy setup message</button>
+<details id="install"><summary>Read it first</summary>
+<pre id="claudeText">Set up automatic ComposerPredictions.com drafts for local Claude Code on this computer. Check the current session’s runtime and plugin policy first. For Desktop Local, use its bundled executable. For a terminal, use the executable running this session. Tested on Windows with Desktop 20.3155.1 running local Code 2.1.358 and terminals 2.1.332 and 2.1.358. From https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.2.0 get composer-predictions-claude-v42.2.0.zip and SHA256SUMS.txt. Verify the SHA-256 before extraction into a fresh folder. Review the plugin and run claude plugin validate on that folder with that executable. Stop if you cannot validate this runtime, policy blocks it, another plugin conflicts or the automatic plugin is already installed. The on-demand prompt-predictor skill can coexist. Report any known incompatible secondary runtime separately, including possible load errors there. Don’t infer what runs in another shell or change other installations. Explain the extra model usage, context sent to my current provider and effect on built-in suggestions. Summarize the result briefly in plain language and ask before installing across projects. Place the plugin root with .claude-plugin and hooks directly in a new ~/.claude/skills/composer-predictions directory. Preserve my files and settings. Verify the installed files against the extracted package before reporting success. For Desktop, show me how to turn off Settings → Code → Prompt suggestions and start a fresh Local session. Show me how to check the label, edit with Tab and remove the plugin. Do not submit a draft.</pre>
+<a href="https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.2.0">Release and checksums</a>
+</details></div></li>
+<li><h3>Turn off Claude’s own suggestions</h3><p>In Settings, open Code and turn off <strong>Prompt suggestions</strong>. Otherwise Claude’s guess can replace the draft before you press Tab. This plugin keeps working.</p></li>
+<li><h3>Ask something and wait for the gray text</h3><p>Start a fresh Local session and leave the message box empty after the reply. It looks like this.</p>
+<p class="mini sample">[ComposerPredictions.com draft] What should happen if someone clicks the button twice? [End ComposerPredictions.com draft] <kbd>Tab</kbd></p>
+<p><a href="#check">Nothing showed up?</a></p></li>
+</ol>
+<aside class="know"><h3>Before you start</h3>
+<ul>
+<li><strong>Claude Code, on desktop or in a terminal</strong>Tested on Windows with Claude Desktop 20.3155.1 running Code 2.1.358, and terminals 2.1.332 and 2.1.358.</li>
+<li><strong>Chat and Cowork work differently</strong>Suggestions appear in the answer there, not in your message box. <a href="#chat">Use it in Chat or Cowork</a></li>
+<li><strong>It runs in all your local projects</strong>One install covers every project on this computer.</li>
+<li><strong>A bit of usage</strong>The plugin is free. Each draft can use one extra request on your session’s model, even if you skip the draft. Normal limits and charges apply.</li>
+<li><strong>It never sends anything</strong>A draft stays a suggestion until you accept it and send it yourself.</li>
+</ul></aside>
 </div>
-<section class="limitations">
-<div><h2>What changes</h2><p>Desktop’s own guess can replace the labeled draft before you press Tab. Turning off Prompt suggestions prevents that conflict. Our plugin still works. It never sends a message.</p></div>
-<div><h2>What it costs</h2><p>Free and open source. The extra request uses your session model and project context. Normal limits and charges apply, even if you skip the draft. This site receives no chats.</p></div>
+</div>
 </section>
-<section class="faq">
-<h2>Using it in Claude</h2>
+<section class="wrap yours">
+<div><h2>Make the drafts sound like you</h2><p>Pick the kind of follow-up you’d actually send. You get a short prompt that lets your own AI work out the rest from an example you choose.</p></div>
+<a class="key" href="../personalize/#claude">Personalize my drafts</a>
+</section>
+<section class="wrap faq">
+<h2>Questions</h2>
 <div>
-<details id="terminal"><summary>How do I try one session in the terminal?</summary>
-<p>Check <code>claude --version</code>. Tested on Windows with 2.1.332 and 2.1.358. Review the plugin before running this command outside Claude. Extra model usage applies.</p>
+<details id="check"><summary>How do I know it’s working?</summary>
+<p>Ask “What is a good first test for a checkout double click bug?” and wait for <code>[ComposerPredictions.com draft]</code>. Press <kbd>Tab</kbd>, change a word, then clear it without sending. Check every draft for assumptions and new requests.</p>
+<p>If the label is missing, look at <code>/plugin</code> for load errors. Text already in the box, a stopped turn or an unavailable model can leave it blank. The terminal may shorten the preview. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.2.0/claude">Troubleshooting and manual download</a></p>
+</details>
+<details id="terminal"><summary>Can I try it for one session in the terminal?</summary>
+<p>Yes. Check <code>claude --version</code> first. It’s tested on Windows with 2.1.332 and 2.1.358. Review the plugin, then run this outside Claude.</p>
 <pre id="commandText">claude --plugin-url https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.2.0/composer-predictions-claude-v42.2.0.zip</pre>
-<button class="outline" data-copy="commandText" hidden><svg><use href="#copy"/></svg>Copy terminal command</button>
-<p>Ask a question. Press Tab to edit the labeled preview. Start plain <code>claude</code> next time to go back. To keep it enabled, use the <a href="#install">setup message</a> instead. Avoid loading two copies.</p></details>
-<details id="chat"><summary>What works in Claude Chat and Cowork?</summary>
-<p>In the combined Claude tab, suggestions appear in the answer. Paste this once to get suggestions at the end of replies. This shorter instruction leaves the message box empty. Ask Claude to stop whenever you like.</p>
+<button class="key small" data-copy="commandText" hidden><svg><use href="#copy"/></svg>Copy terminal command</button>
+<p>Start plain <code>claude</code> next time to go back. To keep it on, use the <a href="#install">setup message</a> instead. Don’t load two copies.</p>
+</details>
+<details id="chat"><summary>What about Claude Chat and Cowork?</summary>
+<p>In the combined Claude tab, suggestions appear in the answer. Paste this once and Claude will suggest your next message at the end of its replies. It’s a shorter instruction and leaves the message box empty.</p>
 <pre id="replyText">For this conversation, after each substantive answer, add “Possible next message” and one short, ready-to-send follow-up in my voice. Use the whole exchange. Reconsider your answer and look for a missed consequence, a better question or a useful next step. Preserve my uncertainty. Don’t invent facts, personal judgments or permission. Don’t carry out the suggestion unless I ask. Skip it if we’re done, I request exact output or there’s no useful next move. Stop when I ask.</pre>
-<button class="outline" data-copy="replyText" hidden><svg><use href="#copy"/></svg>Copy reply instruction</button>
-<p>For the full v42 prompt on demand, <a href="https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.2.0/prompt-predictor-claude-v42.2.0.zip">download the Claude skill ZIP</a>. In Claude Desktop, open Plugins → Add → Upload plugin. Upload the skill ZIP intact. If you see Customize → Skills instead, use Upload a skill. Ask “Use prompt-predictor to draft my next message using its prompt.txt.” Review and copy the result into your message. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skill help</a></p></details>
+<button class="key small" data-copy="replyText" hidden><svg><use href="#copy"/></svg>Copy reply instruction</button>
+<p>For the full prompt on demand, <a href="https://github.com/tjmills111/composer-predictions/releases/download/claude-v42.2.0/prompt-predictor-claude-v42.2.0.zip">download the Claude skill ZIP</a>. In Claude Desktop, open Plugins, choose Add, then Upload plugin, and upload the ZIP intact. If you see Customize and Skills instead, use Upload a skill. Then ask “Use prompt-predictor to draft my next message using its prompt.txt.” <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skill help</a></p>
+</details>
 <details id="versions"><summary>What if Claude finds more than one version?</summary>
-<p>Desktop runs its own copy of Claude Code. Check that Claude validated the Desktop copy and verified the download. An older terminal copy may fail to load the plugin even if Desktop works. You can leave the terminal installation alone if you only use Desktop. If verification failed for the version you use, stop before approving.</p></details>
-<details id="check"><summary>How can I check the first draft?</summary>
-<p>Ask “What is a good first test for a checkout double click bug?” Wait for <code>[ComposerPredictions.com draft]</code>. Press Tab, change a word and clear it without sending. Check every draft for assumptions and new requests.</p>
-<p>If the label is missing, check <code>/plugin</code> for load errors. A busy prompt, a stopped turn or an unavailable model can leave it blank. Use a fresh local Code session or an interactive terminal. If you type and erase your text while waiting, the preview can reappear. It stays a suggestion until accepted. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.2.0/claude">Troubleshooting and manual download</a></p></details>
-<details><summary>Where does the conversation go?</summary>
-<p>Your current model provider processes the conversation again, including project instructions. The plugin requests a draft without tool use. It keeps no separate chat history and never submits your message. Your provider’s normal data settings apply.</p></details>
-<details><summary>How do I update or remove it?</summary>
-<p>For a one-time run, quit and start plain Claude Code. For a personal install, close Claude Code, move <code>~/.claude/skills/composer-predictions</code> outside all skills folders and restart. Restore your previous Prompt suggestions setting. Keep the old folder for rollback when installing an update. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.2.0/claude">Full guide</a></p></details>
+<p>Desktop runs its own copy of Claude Code. Make sure Claude validated that copy and verified the download. An older terminal copy may fail to load the plugin even when Desktop works, and you can leave it alone if you only use Desktop. If verification failed for the version you use, stop before approving.</p>
+</details>
+<details><summary>Where do my chats go?</summary>
+<p>Your current model provider processes the conversation again, including project instructions. The plugin asks for a draft without using tools. It keeps no separate chat history and never submits your message. This site receives no chats.</p>
+</details>
+<details><summary>How do I turn it off or update it?</summary>
+<p>For a one-time run, quit and start plain Claude Code. For an install, close Claude Code, move <code>~/.claude/skills/composer-predictions</code> outside all skills folders and restart. Turn Prompt suggestions back on if you had it on. Keep the old folder when you update so you can go back. <a href="https://github.com/tjmills111/composer-predictions/tree/claude-v42.2.0/claude">Full guide</a></p>
+</details>
 </div>
 </section>
 </main>
-<footer><span>ComposerPredictions.com · Independent of Anthropic and OpenAI.</span><div><a href="https://github.com/tjmills111/composer-predictions/blob/claude-v42.2.0/LICENSE">MIT license</a>　<a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem ↗</a></div></footer>
+<footer><div class="wrap"><span>Free and open source. Not affiliated with OpenAI or Anthropic.</span><nav aria-label="Project"><a href="https://github.com/tjmills111/composer-predictions/blob/claude-v42.2.0/LICENSE">MIT license</a><a href="https://github.com/tjmills111/composer-predictions/issues">Report a problem</a></nav></div></footer>
 <dialog aria-labelledby="promptTitle">
-<div class="reader"><h2 id="promptTitle">Drafting prompt</h2><button class="outline" data-copy="raw"><svg><use href="#copy"/></svg>Copy prompt</button><button id="close" aria-label="Close prompt" autofocus>×</button></div>
-<div class="text"><p>These instructions ask the model for a suggestion in JSON format. Copying it alone won’t turn on automatic drafts. For that, use the setup message on the page.</p>
+<div class="reader"><h2 id="promptTitle">The drafting prompt</h2><button class="key small" data-copy="raw"><svg><use href="#copy"/></svg>Copy prompt</button><button id="close" aria-label="Close prompt" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="text"><p>This is the whole thing. Copying it alone won’t turn on automatic drafts. Use the setup message on the page for that.</p>
 <pre id="raw" tabindex="0"></pre></div>
 <div role="status"></div>
 </dialog>
