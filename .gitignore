@@ -5,6 +5,7 @@
 !/LICENSE
 !/MAINTAINING.md
 !/GUIDE.md
+!/PERSONALIZATION.md
 !/skills/
 !/skills/prompt-predictor/
 !/skills/prompt-predictor/SKILL.md
@@ -41,4 +42,8 @@
 !/claude/prompt-predictor/SKILL.md
 !/docs/claude/
 !/docs/claude/index.html
+!/docs/personalize/
+!/docs/personalize/index.html
+!/docs/personalize/personalize.css
+!/docs/personalize/personalize.mjs
 !/tools/package_claude.py

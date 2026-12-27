@@ -18,6 +18,8 @@ windows/sampler.mjs windows/session.mjs
 claude/.claude-plugin/plugin.json claude/hooks/register.mjs claude/hooks/hooks.json
 claude/prompt-predictor/SKILL.md claude/README.md docs/claude/index.html
 tests/claude.test.mjs tools/package_claude.py
+PERSONALIZATION.md tests/personalize.test.mjs
+docs/personalize/index.html docs/personalize/personalize.css docs/personalize/personalize.mjs
 """.split()
 
 

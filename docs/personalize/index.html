@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Personalize your drafts · ComposerPredictions.com</title>
+<meta name="description" content="Pick the follow-ups you find useful. Copy a short preference or take a guided prompt into your own AI chat to test the fit.">
+<link rel="canonical" href="https://composerpredictions.com/personalize/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=questions1">
+<link rel="stylesheet" href="personalize.css?v=1">
+<script type="module" src="personalize.mjs?v=1"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">ComposerPredictions.com</a>
+<nav aria-label="Setup"><a href="../" id="back">← Back to setup</a></nav>
+</header>
+<main>
+<p class="label">Optional · Personalization</p>
+<h1>What would <em>you</em> ask?</h1>
+<p class="lead">Pick the follow-ups you’d find useful. Then try your choices on real work in your own AI chat. You can also skip the choices and let your AI ask a couple of questions.</p>
+<noscript><p>Turn on JavaScript for the picker, or use the <a href="https://github.com/tjmills111/composer-predictions/blob/main/PERSONALIZATION.md#try-it-in-a-chat">plain text interview</a>.</p></noscript>
+<div class="workspace" hidden>
+<div>
+<a class="jump" href="#result">Skip to the interview ↓</a>
+<div class="scenario"><span class="label">Example answer</span><p>“Keep ad A. Both ads cost $600, but A got 200 signups and B got 100.”</p></div>
+<fieldset>
+<legend>Which would you send?</legend>
+<p id="limit">Choose up to two. These are examples, not fixed replies.</p>
+<div id="options" aria-describedby="limit"></div>
+</fieldset>
+<fieldset><legend>How should it sound?</legend>
+<div id="styles"></div></fieldset>
+</div>
+<section class="result" id="result" aria-label="Your setup">
+<label for="mode">Where will you use it?</label>
+<select id="mode">
+<option value="codex">Codex · Windows automatic drafts</option>
+<option value="claude">Claude · skill or chat</option>
+<option value="chat">Other chats or manual drafts</option>
+</select>
+<p id="support"></p>
+<h2>Your starting preference</h2>
+<p id="preference" aria-live="polite"></p>
+<div class="minor"><button id="copyPref" type="button">Copy preference</button><button id="reset" type="button">Reset</button></div>
+<h2>Try it on your own work</h2>
+<p>Paste the prompt into a chat where you know what a good follow-up looks like. Your AI will compare two drafts and help you refine one short rule.</p>
+<button id="copyInterview" class="primary" type="button">Copy interview prompt</button>
+<details id="review"><summary>Read the prompt first</summary><pre id="interview"></pre></details>
+<details><summary>How do I use the result?</summary><p id="apply"></p><a id="instructions" href="../#tune">See instructions ↗</a></details>
+</section>
+</div>
+<div role="status"></div>
+</main>
+<footer><span>The picker doesn’t save or send your choices. Anything you paste into a chat goes to your AI provider.</span><a href="https://github.com/tjmills111/composer-predictions/blob/main/PERSONALIZATION.md">How it works ↗</a></footer>
+</body></html>

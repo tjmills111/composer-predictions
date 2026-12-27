@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
-<meta name="description" content="Get an editable follow-up in your Codex message box after eligible replies. Also available for Claude Code. See the Windows setup, read the full prompt and copy it for yourself.">
+<meta name="description" content="After Codex replies, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in your message box. Press Tab to edit or type your own.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>ComposerPredictions.com — AI that writes your side, too.</title>
+<title>ComposerPredictions.com — The question you didn’t ask.</title>
 <link rel="canonical" href="https://composerpredictions.com/">
 <meta property="og:site_name" content="ComposerPredictions.com">
-<meta property="og:title" content="ComposerPredictions.com — AI that writes your side, too.">
-<meta property="og:description" content="See how automatic follow-ups look in Codex, copy the Windows setup message or read the full drafting prompt.">
+<meta property="og:title" content="ComposerPredictions.com — The question you didn’t ask.">
+<meta property="og:description" content="After Codex replies, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in your message box. Press Tab to edit or type your own.">
 <meta property="og:url" content="https://composerpredictions.com/">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=42.2c">
+<link rel="stylesheet" href="site.css?v=questions1">
 <script src="site.js?v=42.2c" defer></script>
 </head>
 <body>
@@ -32,12 +32,15 @@
 </nav>
 </header>
 <main>
-<div class="hero">
-<section id="setup">
+<div class="hero" id="setup">
+<section class="opening">
+<div class="intro">
 <div class="platform" role="navigation" aria-label="Choose your app"><a href="./" aria-current="page">Codex</a><a href="claude/">Claude</a></div>
 <div class="label">Windows 11 <span>·</span> Experimental <span>·</span> v42.2</div>
-<h1>AI that writes<br><em>your side, too.</em></h1>
-<p class="lead">When Codex replies in a supported chat, a follow-up draft appears automatically in your message box. Press <kbd>Tab</kbd> to edit the draft or type your own. You decide what to send.</p>
+<h1>The question<br><em>you didn’t ask.</em></h1>
+<p class="lead">After Codex replies, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in your message box. Press <kbd>Tab</kbd> to edit or type your own.</p>
+<div class="choices"><a class="jump" href="#auto">Set up drafts ↓</a><a href="personalize/">Personalize my drafts →</a></div>
+</div>
 <div id="auto">
 <h2>Set up automatic drafts</h2>
 <ol>
@@ -56,27 +59,27 @@
 </section>
 <section id="how" aria-label="How it works">
 <div class="flow">
-<div><svg viewBox="0 0 32 32"><path d="M4 6h24v17H14l-7 5v-5H4zM10 12h12M10 17h7"/></svg>Codex replies</div>
+<div><svg viewBox="0 0 32 32"><path d="M4 6h24v17H14l-7 5v-5H4zM10 12h12M10 17h7"/></svg><small>First answer</small>Keep A</div>
 <svg viewBox="0 0 32 24"><use href="#arrow"/></svg>
-<div><svg viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="19" rx="5"/><path d="M8 12v9m4-7h11m-11 5h7"/></svg>A draft appears</div>
+<div><svg viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="19" rx="5"/><path d="M8 12v9m4-7h11m-11 5h7"/></svg><small>Your draft</small>Who paid?</div>
 <svg viewBox="0 0 32 24"><use href="#arrow"/></svg>
-<div><svg viewBox="0 0 32 32"><path d="M6 21 22 5q2-2 4 0l1 1q2 2 0 4L11 26l-7 2zM19 8l5 5M6 21l5 5M18 27h10"/></svg>Edit or skip</div>
+<div><svg viewBox="0 0 32 32"><path d="M4 4v23h24M10 21v-5m7 5V7m7 14V11"/></svg><small>After asking</small>Keep B</div>
 </div>
 <figure>
 <div class="window">
-<div class="titlebar"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></svg><span>Fix duplicate checkout</span><span aria-hidden="true">−　 □　 ×</span></div>
+<div class="titlebar"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></svg><span>Choosing an ad</span><span aria-hidden="true">−　 □　 ×</span></div>
 <div class="chat">
-<p class="user">Checkout charges twice on a double click. Can you fix it?</p>
-<p>I fixed the checkout bug. All 38 tests pass.</p>
+<p class="user">Based on the campaign report, which ad should we keep?</p>
+<p>Keep A. Both ads cost $600, but A got 200 signups and B got 100.</p>
 <div class="tools" aria-hidden="true"><svg><use href="#copy"/></svg><svg viewBox="0 0 24 24"><path d="M6 10H2v11h4zm0 0 5-5V2h2q3 0 1 7h6q2 0 1 4l-2 7H6"/></svg><svg viewBox="0 0 24 24"><path d="M6 10H2v11h4zm0 0 5-5V2h2q3 0 1 7h6q2 0 1 4l-2 7H6"/></svg></div>
 <div class="composer">
-<p>[ComposerPredictions.com draft] Did any of those tests fail before the fix? If not, add one that reproduces the bug and run it both ways.</p>
+<p>[ComposerPredictions.com draft] How many of those signups became paying customers?</p>
 <p>[End ComposerPredictions.com draft] <kbd>Tab</kbd></p>
 <div class="toolbar" aria-hidden="true"><span>＋</span><span>Default permissions ﹀</span><span>Medium ﹀</span><b>↑</b></div>
 </div>
 </div>
 </div>
-<figcaption><svg viewBox="0 0 24 24"><path d="M20 20Q7 20 7 4m-5 5 5-6 5 6"/></svg><span>The gray text is the suggested next message.<small>Recreated Codex screen with a fictional conversation.</small></span></figcaption>
+<figcaption><span><small class="label">After you send the draft</small>“I’d switch to B. It brought in 18 paying customers to A’s 6, for the same spend.”<small>Fictional Codex example. The gray text is the suggested follow-up.</small></span></figcaption>
 </figure>
 </section>
 </div>

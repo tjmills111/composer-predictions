@@ -4,13 +4,19 @@
 
 **Using Claude?** [Try automatic drafts in the Claude Code terminal](https://composerpredictions.com/claude/) · [Download the Claude plugin or chat skill](https://github.com/tjmills111/composer-predictions/releases/tag/claude-v42.1.0) · [Installation and removal](claude/README.md)
 
+[Personalize your drafts](https://composerpredictions.com/personalize/) · [How the interview works and what’s next](PERSONALIZATION.md)
+
 ## Codex
 
-On a supported Windows PC, an editable follow-up appears in the message box automatically after eligible Codex replies. Sometimes it’s the next step. Sometimes it’s a question that changes what you do next.
+After an eligible reply on a supported Windows PC, a second AI pass looks for a detail that could change the answer. It drafts a follow-up in the message box.
 
-> **Codex** — I fixed the checkout bug. All 38 tests pass.
+> **You** — Based on the campaign report, which ad should we keep?
 >
-> **Suggested follow-up** — Did any of those tests fail before the fix? If not, add one that reproduces the bug and run it both ways.
+> **Codex** — Keep A. Both ads cost $600, but A got 200 signups and B got 100.
+>
+> **Suggested follow-up** — How many of those signups became paying customers?
+>
+> **After you send it** — I’d switch to B. It brought in 18 paying customers to A’s 6, for the same spend.
 
 This is an illustrative example. You can change the draft, use one idea from it or skip it entirely. Read it before sending, especially when it would authorize work.
 

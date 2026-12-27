@@ -56,6 +56,8 @@ The assistant proposes a message in the reply itself. This is a shorter instruct
 
 ## Tuning
 
+Start with [Personalize my drafts](https://composerpredictions.com/personalize/). Pick up to two examples or skip straight to a short interview in your own chat. It gives you a candidate preference to review. The Windows launcher can load the saved text. Manual skills can use it on request. The current Claude Code automatic plugin does not load saved preferences.
+
 The starting prompt is fixed. Nothing watches your edits to train a model. Use a concrete miss to decide what to change. [Copy the review request](https://composerpredictions.com/#tune).
 
 > Help me improve my ComposerPredictions.com drafts using only examples I choose here. Ask for a draft that missed, what I wanted instead and one ordinary example that worked. Compare what sending each draft would actually cause. Propose one short preference and show a before and after for both cases, including any downside. Keep the original if the change makes the good case worse. Don’t infer approval from sending a draft. Don’t read other chats or save anything yet. If I approve a Windows preference, follow the release’s preferences instructions, keep a backup, and help me verify it in a fresh chat and undo it.
