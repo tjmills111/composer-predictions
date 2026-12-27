@@ -23,7 +23,7 @@ test('Claude page, commands and release files agree', () => {
   }
   assert.ok(read('docs/index.html').includes('href="claude/"'));
   assert.ok(read('docs/sitemap.xml').includes('https://composerpredictions.com/claude/'));
-  assert.doesNotMatch(read('claude/hooks/register.mjs'), /\$\.(?:fs|process|store|http)|\.submit\(/);
+  assert.doesNotMatch(read('claude/hooks/register.mjs'), /\$\.(?:fs|process|store|http)|\.(?:submit|fill|read)\(/);
 });
 
 function fixture() {
@@ -55,11 +55,11 @@ test('one marked suggestion after the turn, using the shared v42 prompt', async 
   assert.deepEqual(f.shown, ['[ComposerPredictions.com draft] Check the fix. [End ComposerPredictions.com draft]']);
 });
 
-test('skip subagents, interruptions, failures, empty inputs and non-terminal sessions', async () => {
+test('skip subagents, interruptions, failures, empty inputs and unsupported or shared sessions', async () => {
   const f = fixture();
   for (const opts of [{agentId:'worker'}, {isAborted:true}, {reason:'error'}, {reason:'refusal'}, {text:''}, {answer:' '}]) f.turn(opts);
   assert.equal(f.tasks.length, 0);
-  for (const surfaces of [[], ['desktop'], ['vscode']]) {
+  for (const surfaces of [[], ['mobile'], ['vscode'], ['desktop','terminal'], ['desktop','mobile']]) {
     f.api.session.surfaces = async () => surfaces;
     f.turn();
     await f.tasks.pop()();
@@ -82,7 +82,7 @@ test('invalid model output and failed requests produce no draft', async () => {
 });
 
 test('ignore stale results during generation and before it starts', async () => {
-  for (const event of ['turn.start', 'session.end', 'change']) {
+  for (const event of ['turn.start', 'session.end', 'session.detach', 'change']) {
     const f = fixture();
     f.turn();
     f.api.model.fork = async () => {
@@ -98,4 +98,39 @@ test('ignore stale results during generation and before it starts', async () => 
   f.fire('turn.start');
   await f.tasks.pop()();
   assert.deepEqual(f.prompts, []);
+});
+
+test('Desktop only offers a suggestion and respects a busy composer', async () => {
+  const f = fixture();
+  f.api.session.surfaces = async () => ['desktop'];
+  let calls = 0;
+  f.api.prompt.suggest = async ({text}) => {
+    calls++;
+    assert.match(text, /^\[ComposerPredictions\.com draft\]/);
+    return {isShown:false};
+  };
+  f.turn();
+  await f.tasks.pop()();
+  assert.equal(calls, 1);
+  assert.equal(f.tasks.length, 0);
+  f.api.prompt.suggest = async ({text}) => f.shown.push(text);
+  f.turn();
+  await f.tasks.pop()();
+  assert.equal(f.shown.length, 1);
+});
+
+test('a pending Desktop draft stays with its original view', async () => {
+  for (const action of ['detach','switch','new-turn']) {
+    const f = fixture();
+    f.api.session.surfaces = async () => ['desktop'];
+    f.api.model.fork = async () => {
+      if (action === 'detach') f.fire('session.detach', {surface:'desktop'});
+      if (action === 'switch') f.api.session.surfaces = async () => ['terminal'];
+      if (action === 'new-turn') f.fire('turn.start',{turnId:'later'});
+      return {isAnswered:true,text:'{"suggestion":"old"}'};
+    };
+    f.turn();
+    await f.tasks.pop()();
+    assert.deepEqual(f.shown, []);
+  }
 });

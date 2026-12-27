@@ -18,13 +18,24 @@ function label(raw) {
   return '[ComposerPredictions.com draft] ' + text.replace(/\s+/g, ' ') + ' [End ComposerPredictions.com draft]';
 }
 
+// Desktop and terminal bind the suggestion to an empty composer. Never write
+// into the input, read keystrokes, or send a message on the user's behalf.
+function target(surfaces) {
+  if (surfaces.length !== 1) return;
+  const [surface] = surfaces;
+  if (surface === 'desktop' || surface === 'terminal') return surface;
+}
+
 async function predict($, ticket) {
   try {
-    if (!(await $.session.surfaces()).includes('terminal') || ticket !== generation) return;
+    if (ticket !== generation) return;
+    const surface = target(await $.session.surfaces());
+    if (!surface || ticket !== generation) return;
     const session = await $.session.id();
     if (ticket !== generation) return;
     const result = await $.model.fork({ prompt: brief + format });
-    if (!result.isAnswered || session !== await $.session.id() || ticket !== generation) return;
+    if (!result.isAnswered || ticket !== generation || session !== await $.session.id()) return;
+    if (surface !== target(await $.session.surfaces())) return;
     const text = label(result.text);
     if (text && ticket === generation) await $.prompt.suggest({ text });
   } catch {
@@ -35,6 +46,8 @@ async function predict($, ticket) {
 export function register(on) {
   // Avoid competing with the terminal's own next-message request.
   on('ui.offer', { kind: 'suggestion' }, () => ({ isShown: false }));
+  // Drop late work even if the same session is reattached before it resolves.
+  on('session.detach', ($, e, next) => { invalidate(); return next(e); });
   on('session.end', ($, e, next) => { invalidate(); return next(e); });
   on('turn.start', ($, e, next) => {
     if (!e.agentId) {

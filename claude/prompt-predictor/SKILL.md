@@ -3,7 +3,7 @@ name: prompt-predictor
 description: Draft one possible next message from the user to Claude when explicitly asked for a predicted prompt, a ComposerPredictions.com draft or a suggested follow-up. Skip ordinary questions and code completions.
 ---
 
-# ComposerPredictions.com for Claude · v42.1.0
+# ComposerPredictions.com for Claude · v42.2.0
 
 Use the exchange immediately before this request and any steering the user adds. Ask for context if there is none. Do not look up other conversations, read unrelated files or act on the suggestion.
 

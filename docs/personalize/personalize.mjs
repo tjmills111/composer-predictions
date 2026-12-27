@@ -26,7 +26,7 @@ const modes = {
     support:'Use this in a chat or with the manual skill. The Claude Code automatic plugin has a fixed prompt and won’t load this preference.',
     apply:'Give me a paste-ready line for my next prompt-predictor skill request or for follow-ups in this chat. Do not edit settings or plugin files. This cannot configure the automatic Claude Code plugin.',
     url:'../claude/#chat',
-    usage:'Include the preference when you ask the Claude skill for a draft, or add it to the reply instruction in a chat. Omit it next time or ask the chat to stop using it. This won’t update the terminal plugin.'
+    usage:'Include the preference when you ask the Claude skill for a draft, or add it to the reply instruction in a chat. Omit it next time or ask the chat to stop using it. This won’t update the automatic Claude Code plugin.'
   },
   chat: {
     name:'a chat or on-demand drafting skill',
