@@ -49,3 +49,7 @@
 !/docs/personalize/personalize.css
 !/docs/personalize/personalize.mjs
 !/tools/package_claude.py
+!/docs/prompts/
+!/docs/prompts/index.html
+!/docs/prompts/library.css
+!/docs/prompts/library.mjs

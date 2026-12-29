@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "v42.2"
 FILES = """
 .gitattributes .gitignore LICENSE README.md MAINTAINING.md GUIDE.md
+docs/home.css docs/home.js
+docs/prompts/index.html docs/prompts/library.css docs/prompts/library.mjs tests/library.test.mjs
 docs/.nojekyll docs/CNAME docs/index.html docs/mark.svg docs/prompt.txt
 docs/site.css docs/site.js docs/robots.txt docs/sitemap.xml
 skills/prompt-predictor/SKILL.md skills/prompt-predictor/prompt.txt

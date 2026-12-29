@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Prompt library · ComposerPredictions.com</title>
+<meta name="description" content="Find and share custom instructions for Codex predictions. Browse starter prompts and community contributions.">
+<link rel="canonical" href="https://composerpredictions.com/prompts/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="library.css">
+<script type="module" src="library.mjs"></script>
+</head>
+<body>
+<header><a href="../"><img src="../mark.svg" width="30" alt="">ComposerPredictions.com</a><a href="../personalize/">Personalize →</a></header>
+<main>
+<h1>Prompt library</h1>
+<p>Find an instruction you’d like your predictions to follow. Copy it into a test chat and ask Codex to draft your next message using it.</p>
+<div class="controls">
+<input type="search" aria-label="Search prompts" placeholder="Search by topic, prompt or author" autocomplete="off">
+<a class="cta" href="https://github.com/tjmills111/composer-predictions/issues/new?title=%5BPrompt%5D%20&amp;body=%3C!--%20composer-prediction%3A1%20--%3E%0A%3C!--%20Add%20a%20short%20name%20after%20%5BPrompt%5D%20in%20the%20title.%20Paste%20only%20your%20prediction%20prompt%20below.%20This%20is%20public.%20Leave%20out%20chats%2C%20personal%20details%20and%20credentials.%20--%3E%0A%0A">Share a prompt ↗</a>
+</div>
+<p class="hint">To share, add a title after <strong>[Prompt]</strong> and paste your prompt on GitHub. Posts are public. Leave out private details.</p>
+<details><summary>How do I use a prompt for automatic predictions?</summary>
+<p>Review community submissions before using them. For the Windows launcher, pick a short instruction and <a href="../personalize/">try it as a preference</a>. Your preferences supplement the included prompt and can total up to 1,024 bytes. Restart with the shortcut after saving. Copying a prompt here changes nothing in Codex.</p></details>
+<div id="feed" role="status"></div>
+<div id="cards"></div>
+<noscript>Enable JavaScript to search and copy prompts here.</noscript>
+</main>
+<footer><a href="https://github.com/tjmills111/composer-predictions/issues?q=is%3Aissue%20is%3Aopen%20in%3Atitle%20%22%5BPrompt%5D%22">Browse submissions on GitHub ↗</a><a href="../#setup">Set up in Codex →</a></footer>
+</body></html>
