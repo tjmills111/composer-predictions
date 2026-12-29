@@ -27,7 +27,7 @@ function frame(x){
  $('#arrow').style.transform='scale('+((x>1.62&&pre)||(x>15.18&&!sent)?.83:1)+')';
  const scroll=sent?Math.max(0,$('#posted').offsetTop-4)*ease(15.4,.52):0;
  log.style.transform='translateY(-'+(sent?scroll:Math.max(log.offsetHeight+32-$('#box').offsetTop,0))+'px)';
- $('.caption').textContent=poster?'Fictional example · A checkout problem':x<2?'You ask about checkout.':x<4.3?'Codex suggests a redesign.':x<6.3?'Our prompt asks what you both might have missed.':x<10?'The draft suggests checking for a bug first.':x<11.4?'Tab accepts the draft.':x<15.4?'You add a detail only you know.':x<17?'You send both together.':'A small fix could avoid a full redesign.';
+ $('.caption').textContent=poster?'Fictional example · A checkout problem':x<2?'You ask about checkout.':x<4.3?'Codex suggests a redesign.':x<6.3?'Your custom prompt asks what you both might have missed.':x<10?'The draft suggests checking for a bug first.':x<11.4?'Tab accepts the draft.':x<15.4?'You add a detail only you know.':x<17?'You send both together.':'A small fix could avoid a full redesign.';
  $('.track').style.width=x/24*100+'%';
  $('#play b').textContent=x>=24?'Replay':running?'Pause':x?'Resume':'Watch the draft in action';
  $('#play path').setAttribute('d',running?'M4 2H8V18H4ZM12 2H16V18H12Z':'M4 2L18 10 4 18Z')

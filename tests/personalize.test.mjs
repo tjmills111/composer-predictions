@@ -15,6 +15,9 @@ test('both landing pages show the consequence and route to the matching setup',(
       const demo=read('home.js');
       assert.match(demo,/simplify the form.*Check for a bug.*I reproduced it in mobile Safari\./s);
       assert.match(demo,/Fictional example/);
+      assert.doesNotMatch(html+demo,/\bour (?:custom )?prompt\b/i);
+      const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+      assert.equal(new Set(ids).size,ids.length);
       assert.match(html,/src="home\.js\?v=/);
       assert.match(html,/Your custom prompt to spot gaps and suggest next steps/);
       assert.match(html,/id="instruction".*?Check for a simpler explanation/);
