@@ -10,7 +10,14 @@ test('both landing pages show the consequence and route to the matching setup',(
   for(const [file,link] of [['index.html','personalize/'],['claude/index.html','../personalize/#claude']]){
     const html=read(file);
     assert.ok(html.includes('href="'+link+'"'));
-    assert.match(html,/Keep A\.[\s\S]*200 signups[\s\S]*paying customers\?[\s\S]*switch to B[\s\S]*18 paying customers[\s\S]*Fictional/);
+    if (file === 'index.html') {
+      assert.match(html,/Default<\/th>.*Custom<\/th>/s);
+      assert.match(html,/Fictional example.*switch to a cheaper model.*Keep the current model for now\./s);
+      assert.ok(html.includes('Would switching actually save us much at our volume'));
+      assert.ok(html.includes('src="home.js"'));
+    } else {
+      assert.match(html,/Keep A\.[\s\S]*200 signups[\s\S]*paying customers\?[\s\S]*switch to B[\s\S]*18 paying customers[\s\S]*Fictional/);
+    }
   }
 });
 

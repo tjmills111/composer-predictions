@@ -4,7 +4,7 @@ let toast;
 function announce(message) {
   clearTimeout(toast);
   for (const region of document.querySelectorAll('[role=status]')) region.textContent = '';
-  const region = document.querySelector(reader.open ? 'dialog [role=status]' : 'body > [role=status]');
+  const region = document.querySelector('dialog[open] [role=status]') || document.querySelector('body > [role=status]');
   region.textContent = message;
   toast = setTimeout(() => {region.textContent = '';}, 4500);
 }

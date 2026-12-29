@@ -22,6 +22,8 @@
 !/tools/check_build.py
 !/docs/
 !/docs/index.html
+!/docs/home.css
+!/docs/home.js
 !/docs/.nojekyll
 !/docs/mark.svg
 !/docs/site.css
