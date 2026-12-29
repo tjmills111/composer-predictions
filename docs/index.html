@@ -2,7 +2,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ComposerPredictions.com</title><link rel="icon" href="mark.svg"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <link rel="canonical" href="https://composerpredictions.com/">
 <meta name="description" content="Give Codex predictions a custom prompt that looks for what you both missed and drafts your next message.">
-<link rel="stylesheet" href="home.css?v=custom1">
+<link rel="stylesheet" href="home.css?v=flow1">
 <script defer src="site.js?v=dialogs"></script>
 <script defer src="home.js?v=custom2"></script></head>
 <body>
@@ -46,19 +46,15 @@
 </figure>
 </main>
 <article>
-<section id="how"><h2>How the prediction gets written</h2>
-<p>After Codex replies, a separate AI request uses the conversation and your instructions to draft your next message.</p>
-<div id="map">
-<div class="lane">In Codex</div><div></div><div class="lane">Behind the scenes</div>
-<div class="node"><b>1</b>You send a message</div><div class="line"></div><div class="node">Codex writes its answer</div>
-<div></div><div></div><div class="down"></div>
-<div class="node"><b>2</b>You see the reply</div><div class="line back"></div><div class="node">Conversation so far + reply</div>
-<div></div><div></div><div class="down"></div>
-<div class="node end"><b>4</b><div>Your draft appears<small>Accept, edit or skip it.</small></div></div><div class="line back hot"></div>
-<div class="node special"><b>3</b><div>Your custom prompt<small>Tell the prediction AI what to look for.</small><hr><span id="instruction">Check for a simpler explanation first.</span><small>Draft a follow-up I can send.</small></div></div>
-</div>
-<div class="try"><div><h3>Same checkout problem, different instructions</h3><div class="switch"><button aria-pressed="true" data-mode="0">Check assumptions</button><button aria-pressed="false" data-mode="1">Plan a test</button></div></div>
-<div class="sample" aria-live="polite"><small>Illustrative draft</small><div id="sample">Before we redesign checkout, check whether the problem is a bug. Where do people drop off by browser and device?</div></div></div>
+<section id="how"><h2>How your custom prompt changes the draft</h2>
+<p>After Codex replies, a second AI pass reviews the conversation using your instructions and writes your next message.</p>
+<ol id="map">
+<li><h3>Codex replies</h3><div>“I’d simplify the form and add guest checkout. I can start on the redesign.”</div></li>
+<li><h3>Your custom instruction</h3><div>“<span id="instruction">Check for a simpler explanation first.</span>”</div>
+<div class="switch" role="group" aria-label="Try a different instruction"><button aria-pressed="true" data-mode="0">Check assumptions</button><button aria-pressed="false" data-mode="1">Plan a test</button></div></li>
+<li><h3>Your suggested message</h3><div aria-live="polite">“<span id="sample">Before we redesign checkout, check whether the problem is a bug. Where do people drop off by browser and device?</span>”</div></li>
+</ol>
+<div class="flow-note"><span>Fictional example</span> Edit, send or skip the draft. The cycle repeats when you send a message.</div>
 </section>
 <div class="pair"><section><h2>Make the prompt yours</h2><p>We recommend customizing your prompt as you go. Start with the included version. When you keep making the same edit, turn it into a short preference.</p><q>When you suggest a change, tell me how to test it before we build it.</q><a href="personalize/">Personalize your predictions →</a></section>
 <section><h2>Share your version</h2><p>Found an instruction that works well for you? Share it with the open-source community. Include a fictional example and when you’d use it. GitHub posts are public.</p><p>To try someone’s idea, review it first. Copy the part you like into a test chat with a sample exchange and ask Codex to draft a follow-up using it.</p>
