@@ -12,11 +12,14 @@ test('both landing pages show the consequence and route to the matching setup',(
     assert.ok(html.includes('href="'+link+'"'));
     if (file === 'index.html') {
       assert.match(html,/Default<\/th>.*Custom<\/th>/s);
-      assert.match(html,/Fictional example.*simplify the form.*I reproduced it in mobile Safari\./s);
-      const preview=html.match(/class="draft"><strong>(.*?)<\/strong><span>(.*?)<\/span>/);
-      assert.ok(preview[1].includes('Check for a bug'));
-      assert.ok(html.includes('<mark>'+preview[1]+'</mark>\n\n'+preview[2]));
-      assert.ok(html.includes('src="home.js"'));
+      const demo=read('home.js');
+      assert.match(demo,/simplify the form.*Check for a bug.*I reproduced it in mobile Safari\./s);
+      assert.match(demo,/Fictional example/);
+      assert.match(html,/src="home\.js\?v=/);
+      assert.match(html,/Your custom prompt to spot gaps and suggest next steps/);
+      assert.match(html,/id="instruction".*?Check for a simpler explanation/);
+      assert.match(html,/data-mode="1">Plan a test/);
+      assert.match(html,/issues\/new\?title=/);
     } else {
       assert.match(html,/Keep A\.[\s\S]*200 signups[\s\S]*paying customers\?[\s\S]*switch to B[\s\S]*18 paying customers[\s\S]*Fictional/);
     }

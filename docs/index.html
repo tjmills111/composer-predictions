@@ -2,9 +2,9 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ComposerPredictions.com</title><link rel="icon" href="mark.svg"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <link rel="canonical" href="https://composerpredictions.com/">
 <meta name="description" content="Give Codex predictions a custom prompt that looks for what you both missed and drafts your next message.">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=custom1">
 <script defer src="site.js?v=dialogs"></script>
-<script defer src="home.js"></script></head>
+<script defer src="home.js?v=custom1"></script></head>
 <body>
 
 <header>
@@ -12,54 +12,58 @@
 <nav><a href="https://github.com/tjmills111/composer-predictions"><span>Open source on </span>GitHub ↗</a></nav></header>
 
 <main>
-<section><h1>See what to do next,<br><em>with the prompt<br>already written.</em></h1>
-<p>After Codex replies, our custom prediction prompt asks AI to look for what you both missed and write your follow-up. Skim it, edit it or use just one idea.</p>
+<section><h1>Customize your<br><em>Codex predictions.</em></h1>
+<p>Tell the AI drafting your next message what to look for. Start with a prompt that spots gaps, suggests next steps and writes the instructions for you. Fine-tune it as you go.</p>
 
 <table aria-label="Default Codex predictions compared with our custom predictions"><thead>
 <tr><th>Composer predictions</th><th>Default</th><th>Custom</th></tr></thead><tbody>
 <tr><th scope="row">Automatic drafts you can accept with Tab and edit</th><td>✓</td><td>✓</td></tr>
-<tr><th scope="row">Our prompt to spot gaps and suggest next steps</th><td>—</td><td>✓</td></tr>
-<tr><th scope="row">Tailor our prompt to how you work</th><td>—</td><td>✓</td></tr>
+<tr><th scope="row">Your custom prompt to spot gaps and suggest next steps</th><td>—</td><td>✓</td></tr>
+<tr><th scope="row">Guided prompt personalization</th><td>—</td><td>✓</td></tr>
 <tr><th scope="row">Labels separating the draft from your additions</th><td>—</td><td>✓</td></tr></tbody></table>
 <nav class="actions">
 <button class="primary" id="start">Set up in Codex <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><a class="link" id="prompt" href="prompt.txt">Read the prompt</a>
 <button data-copy="raw" hidden class="copyIcon" title="Copy prompt" aria-label="Copy prompt"><svg width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M15 5V3H4v12h1" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></button></nav></section>
 
-<figure aria-label="Fictional example of a checkout investigation">
-
-<div class="title"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="M8 3v14"/></svg>Checkout drop-off<small>Fictional example</small></div>
-
-<div class="chat">
-<div class="instruction">
-<div>Our prediction prompt</div><blockquote>“What might they both be missing about what matters here?”</blockquote>
-<div class="directive">“Draft a ready-to-send next message from the user to the AI.”</div></div>
-
-<div class="thread">
-<div class="bubble">Why are people leaving at checkout?</div>
-<div class="reply">I’d simplify the form and add guest checkout. I can start on the redesign.</div></div>
-
-<div class="sent" hidden></div>
-<div class="final" hidden><strong>I reproduced it in mobile Safari.</strong><span></span></div>
-
-<div class="composer">
-<div class="draft"><strong>Check for a bug before we redesign checkout.</strong><span>Break down drop-offs by browser, device and checkout step. If one group stands out, try to reproduce the failure.</span></div>
-<div class="bodyText" hidden>
-<div class="complete">[ComposerPredictions.com draft]
-<mark>Check for a bug before we redesign checkout.</mark>
-
-Break down drop-offs by browser, device and checkout step. If one group stands out, try to reproduce the failure.
-
-Compare the last two weeks with the previous two. Show how many people reached each step so we can tell whether the pattern holds up.
-
-If you find a bug, show me the smallest fix. Otherwise, use the data to suggest which part of checkout to simplify first. Hold off on changes for now.
-
-[End ComposerPredictions.com draft]<div class="edit"></div></div>
-<div class="rail"></div></div>
-<div class="tools" aria-hidden="true"><span class="plus">+</span>Default permissions ⌄<kbd>Tab</kbd><span class="send">↑</span></div></div>
+<figure aria-label="Fictional checkout example">
+<div class="desk">
+<div class="bar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM9 5v14"/></svg> <b>Investigate checkout drop-off</b> <span>···</span><i></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5 5-5 5m8 0h7"/></svg> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM15 5v14"/></svg></div>
+<div class="screen">
+<div class="log">
+<div id="ask" class="msg">Why are people leaving at checkout?</div>
+<div id="demoReply"></div>
+<div id="posted" class="msg"></div>
+<div id="result"></div>
+<div id="choices"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8zM4 16V3h12"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l5-7q3 0 1 7h6q2 0 1 3l-2 8H8zM3 9h5v11H3z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l5 7q3 0 1-7h6q2 0 1-3l-2-8H8zM3 15h5V4H3z"/></svg></div>
 </div>
-
-<button class="play" id="play"><i class="track"></i><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/></svg><b>Watch the draft in action</b><span>0:24</span></button></figure>
+<div id="box"><div id="words"></div>
+<div class="toolbar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6q0 6 8 10 8-4 8-10V6zM9 12l2 2 4-5"/></svg><span>Default permissions ﹀</span><i></i><span>High ﹀</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0m-6 6v4"/></svg><div id="arrow"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></div></div>
+</div></div>
+<div class="base"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM9 21h6m-3-4v4"/></svg> Local ﹀ <span>⑂  main ﹀</span></div>
+</div>
+<div class="caption"></div>
+<button class="play" id="play"><i class="track"></i><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path/></svg><b></b><span>0:24</span></button>
+</figure>
 </main>
+<article>
+<section id="how"><h2>How the prediction gets written</h2>
+<p>After Codex replies, a separate AI request uses the conversation and your instructions to draft your next message.</p>
+<div id="map">
+<div class="lane">In Codex</div><div></div><div class="lane">Behind the scenes</div>
+<div class="node"><b>1</b>You send a message</div><div class="line"></div><div class="node">Codex writes its answer</div>
+<div></div><div></div><div class="down"></div>
+<div class="node"><b>2</b>You see the reply</div><div class="line back"></div><div class="node">Conversation so far + reply</div>
+<div></div><div></div><div class="down"></div>
+<div class="node end"><b>4</b><div>Your draft appears<small>Accept, edit or skip it.</small></div></div><div class="line back hot"></div>
+<div class="node special"><b>3</b><div>Your custom prompt<small>Tell the prediction AI what to look for.</small><hr><span id="instruction">Check for a simpler explanation first.</span><small>Draft a follow-up I can send.</small></div></div>
+</div>
+<div class="try"><div><h3>Same checkout problem, different instructions</h3><div class="switch"><button aria-pressed="true" data-mode="0">Check assumptions</button><button aria-pressed="false" data-mode="1">Plan a test</button></div></div>
+<div class="sample" aria-live="polite"><small>Illustrative draft</small><div id="sample">Before we redesign checkout, check whether the problem is a bug. Where do people drop off by browser and device?</div></div></div>
+</section>
+<div class="pair"><section><h2>Make the prompt yours</h2><p>We recommend customizing your prompt as you go. Start with the included version. When you keep making the same edit, turn it into a short preference.</p><q>When you suggest a change, tell me how to test it before we build it.</q><a href="personalize/">Personalize your predictions →</a></section>
+<section><h2>Share your version</h2><p>Found an instruction that works well for you? Share it with the open-source community. Include a fictional example and when you’d use it. GitHub posts are public.</p><p>To try someone’s idea, review it first. Copy the part you like into a test chat with a sample exchange and ask Codex to draft a follow-up using it.</p>
+<a href="https://github.com/tjmills111/composer-predictions/issues/new?title=%5BPrompt%5D%20My%20use%20case&amp;body=%3C!--%20Replace%20My%20use%20case%20in%20the%20title%20with%20a%20short%20description.%20--%3E%0A%23%23%23%20What%20this%20helps%20with%0A%0A%0A%23%23%23%20My%20prompt%20or%20change%0A%0A%0A%23%23%23%20Fictional%20example%20and%20trade-offs%0A%0A%0A%3C!--%20Public%20post.%20Remove%20all%20private%20data.%20Keep%20%5BPrompt%5D%20in%20the%20title.%20--%3E">Share a prompt on GitHub ↗</a> <a href="https://github.com/tjmills111/composer-predictions/issues?q=is%3Aissue%20in%3Atitle%20%22%5BPrompt%5D%22">Browse prompts ↗</a></section></div>
+</article>
 <footer><a href="personalize/">Personalize your predictions</a><a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md">Setup guide ↗</a><a href="claude/">Using Claude?</a></footer>
 
 <dialog aria-labelledby="promptTitle">
@@ -79,7 +83,7 @@ If you find a bug, show me the smallest fix. Otherwise, use the data to suggest 
 <dialog id="setup" aria-label="Set up in Codex">
 <div class="row"><h2>Set up in Codex</h2>
 <button class="close" aria-label="Close setup">×</button></div>
-<p id="auto">Paste the setup message into a local Codex chat on Windows 11. Codex will check compatibility and ask before installing.</p><p class="note">Free download. Drafts may count toward Codex usage. The shortcut enables local debugging, so use a trusted PC.</p>
+<p id="auto">Automatic drafts require Windows 11 x64 and ChatGPT build <strong>26.1218.6710.0</strong>. Other builds can <a href="#reply">try follow-ups in replies</a> without installing anything.</p><ol><li>Copy the setup message and paste it into a local Codex chat.</li><li>Codex checks compatibility and asks before installing a shortcut.</li><li>Fully quit ChatGPT, including the tray icon. Reopen with the new shortcut and test a draft.</li></ol><p class="note">Free download. Drafts may count toward Codex usage. The shortcut enables local debugging, so use a trusted PC.</p>
 
 <details id="setupMessage"><summary>Read the setup message</summary><pre id="autoText">Help me set up ComposerPredictions.com inline drafts. Check Windows 11 and the x64 OpenAI.Codex package 26.1218.6710.0 first. Stop for unsupported builds or an existing installation. Help me confirm Show predictions and GPT-6.3 Astra access. Get composer-predictions-v42.2.zip and SHA256SUMS.txt from https://github.com/tjmills111/composer-predictions/releases/tag/v42.2 and verify the checksum before extracting to a new permanent local folder. Review the code and windows/README.md. Run Check and stop on errors. Explain local debugging and possible model usage. Ask before installing the shortcut. Offer the optional receiver text from GUIDE.md for review. Never change instructions without separate approval. Preserve files and security settings. Before I quit, show me how to pin and reopen the shortcut, then test for the label in the first window with a fresh local chat, Plan mode off and the message box empty. No automatic fallback installs.</pre></details>
 
