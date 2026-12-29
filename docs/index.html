@@ -1,8 +1,8 @@
 <!doctype html><html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ComposerPredictions.com</title><link rel="icon" href="mark.svg"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <link rel="canonical" href="https://composerpredictions.com/">
-<meta name="description" content="Give Codex predictions a custom prompt that looks for what you both missed and drafts your next message.">
-<link rel="stylesheet" href="home.css?v=library1">
+<meta name="description" content="Upgrade Codex composer predictions and Claude Code prompt suggestions with a second AI pass that spots gaps and drafts your next message.">
+<link rel="stylesheet" href="home.css?v=both1">
 <script defer src="site.js?v=dialogs"></script>
 <script defer src="home.js?v=custom2"></script></head>
 <body>
@@ -12,18 +12,18 @@
 <nav><a href="prompts/">Prompts</a><a href="https://github.com/tjmills111/composer-predictions"><span>Open source on </span>GitHub ↗</a></nav></header>
 
 <main>
-<section><h1>Customize your<br><em>Codex predictions.</em></h1>
-<p>Tell the AI drafting your next message what to look for. Start with a prompt that spots gaps, suggests next steps and writes the instructions for you. Fine-tune it as you go.</p>
+<section><h1>Upgrade your<br>prompt suggestions<br><em>in Codex and<br>Claude Code.</em></h1>
+<p>A second AI pass reviews the conversation, looks for what you both missed and drafts your next message. Edit it, send it or use just one idea.</p>
 
 <table aria-label="Default Codex predictions compared with your custom predictions"><thead>
-<tr><th>Composer predictions</th><th>Default</th><th>Custom</th></tr></thead><tbody>
+<tr><th>Codex composer predictions</th><th>Default</th><th>Custom</th></tr></thead><tbody>
 <tr><th scope="row">Automatic drafts you can accept with Tab and edit</th><td>✓</td><td>✓</td></tr>
 <tr><th scope="row">Your custom prompt to spot gaps and suggest next steps</th><td>—</td><td>✓</td></tr>
 <tr><th scope="row">Guided prompt personalization</th><td>—</td><td>✓</td></tr>
 <tr><th scope="row">Labels separating the draft from your additions</th><td>—</td><td>✓</td></tr></tbody></table>
 <nav class="actions">
-<button class="primary" id="start">Set up in Codex <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><a class="link" id="prompt" href="prompt.txt">Read the prompt</a>
-<button data-copy="raw" hidden class="copyIcon" title="Copy prompt" aria-label="Copy prompt"><svg width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M15 5V3H4v12h1" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></button></nav></section>
+<button class="primary" id="start">Set up in Codex</button><a class="primary" href="claude/">Set up in Claude Code</a><div class="promptActions"><a class="link" id="prompt" href="prompt.txt">Read the prompt</a>
+<button data-copy="raw" hidden class="copyIcon" title="Copy prompt" aria-label="Copy prompt"><svg width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M15 5V3H4v12h1" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></button></div></nav></section>
 
 <figure aria-label="Fictional checkout example">
 <div class="desk">
@@ -47,7 +47,7 @@
 </main>
 <article>
 <section id="how"><h2>How your custom prompt changes the draft</h2>
-<p>After Codex replies, a second AI pass reviews the conversation using your instructions and writes your next message.</p>
+<p>In this Codex example, switch the instruction to see how the same conversation could lead to two different follow-ups.</p>
 <ol id="map">
 <li><h3>Codex replies</h3><div>“I’d simplify the form and add guest checkout. I can start on the redesign.”</div></li>
 <li><h3>Your custom instruction</h3><div>“<span id="instruction">Check for a simpler explanation first.</span>”</div>
