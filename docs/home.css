@@ -237,3 +237,40 @@ body>[role=status]:not(:empty){position:fixed;bottom:18px;left:50%;transform:tra
 .copyIcon{margin-left:-4px}
 .actions .primary{padding:12px;gap:6px}
 }
+
+h1{font-family:"Segoe UI",sans-serif;font-weight:650;line-height:1.08;letter-spacing:-.05em;font-size:min(4vw,54px)}
+h1 em{font-style:normal}
+main p{max-width:49ch;text-wrap:pretty}
+main{min-height:0;padding:clamp(36px,6vh,80px) 0}
+.chat{height:470px}
+.reply,.draft{text-wrap:pretty}
+.draft strong{display:block;font-weight:600;color:#595959;margin-bottom:10px}
+.draft span{display:block;font-size:16px}
+.empty .draft>*{display:none}
+.empty .draft:before{content:"Ask for follow-up changes"}
+footer{width:min(1150px,88%);margin:auto;display:flex;flex-wrap:wrap;gap:12px 28px;padding:21px 0 32px;border-top:1px solid #dfdfd6;font-size:14px;color:#55554e}
+footer a:last-child{margin-left:auto}
+@media(max-width:1150px){.chat{height:500px}}
+@media(max-width:910px){
+ h1{font-size:min(9vw,51px)}
+ figure{order:2}
+ table{order:3}
+ main{padding:28px 0;gap:20px}
+ .chat{height:445px}
+ footer{max-width:550px}
+ footer a:last-child{margin:0}
+}
+@media(max-width:480px){
+ .draft span{font-size:15px}
+ .thread{padding-top:18px}
+ .reply{margin-top:14px}
+ .chat{height:404px}
+ .tools{gap:9px}
+ .title{padding-inline:12px;gap:6px;font-size:14px}
+ footer{width:91%}
+}
+@media(max-width:360px){
+ .chat{height:455px}
+ .instruction{top:40%}
+ .tools{gap:6px;font-size:11px}
+}

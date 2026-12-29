@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),draft=$('.draft'),edit=$('.edit'),key=$('kbd'),send=$('.send'),sent=$('.sent'),final=$('.final'),composer=$('.composer'),play=$('#play'),thread=$('.thread'),chat=$('.chat');
 
-const intro=draft.textContent,extra='Make this a one-paragraph recommendation for the team.',answer='It’s already inexpensive. Revisit the switch if meeting volume grows.';
+const intro=draft.querySelector('strong').textContent,extra='We added a banner Thursday. Check that first.',answer='The banner covers the Pay button. Move it above the form and retest before redesigning checkout.';
 const area=$('.bodyText'),whole=$('.complete'),focus=$('.complete mark'),card=$('.instruction'),title=$('.title small'),rail=$('.rail');
 sent.innerHTML='<small>'+intro+' …</small>'+extra;
 let running=false,t=0,start=0;
@@ -10,13 +10,13 @@ function frame(time){
  const s=(a,d)=>smooth((t-a)/d),tab=t>=10.25,move=s(15.54,.62),roll=s(17,.64),push=1-Math.abs(2*frac((t-15.3)/.4)-1),pull=s(.08,.55)-s(4.3,.62),grow=s(4.47,.68),over=t>=16.16;
  card.style.opacity=pull;card.style.transform='translateY('+(18*(1-pull))+'px)';
  $('.directive').style.opacity=s(1.98,.46);
- title.textContent=t<.2?'Fictional example':t<4.75?'After Codex replies':t<10.25?'Full prediction':t<15.55?'Your edit':t<17?'Sent together':'Revised answer';
+ title.textContent=t<.2?'Fictional example':t<4.75?'After Codex replies':t<10.25?'Full prediction':t<15.55?'Your edit':t<17?'Sent together':'Fictional example';
  key.style.cssText=t>=10&&t<10.4?'background:#222;color:white;transform:translateY(2px)':tab?'visibility:hidden':'';
- draft.textContent=over?'Ask for follow-up changes':intro;
+ composer.classList.toggle('empty',over);
  draft.hidden=grow>.01&&!over;area.hidden=!draft.hidden;
  const max=chat.clientHeight-137;
  area.style.height=(66+(max-66)*grow)+'px';
- whole.style.color=tab?'#171717':'#898989';
+ whole.style.color=tab?'#171717':'#707070';
  whole.style.opacity=s(4.8,.48);
  edit.textContent=extra.slice(0,Math.floor(extra.length*frac((t-11.73)/2.28)));
  edit.classList.toggle('typing',t>11.68&&t<15);
@@ -37,7 +37,7 @@ function frame(time){
  final.style.top=(target+sent.offsetHeight+20-off)+'px';final.style.opacity=s(17.54,.4);
  $('.final span').textContent=answer.slice(0,Math.ceil(answer.length*frac((t-18.18)/2.55)));
  $('.track').style.width=(t/24*100)+'%';
- $('#play b').textContent=t>=24?'Replay':running?'Pause':t?'Resume':'See how the answer changes';
+ $('#play b').textContent=t>=24?'Replay':running?'Pause':t?'Resume':'Watch the draft in action';
  $('#play path').setAttribute('d',running?'M4 2H8V18H4ZM12 2H16V18H12Z':'M4 2L18 10 4 18Z')
 }
 let raf;

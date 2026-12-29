@@ -12,22 +12,22 @@
 <nav><a href="https://github.com/tjmills111/composer-predictions"><span>Open source on </span>GitHub ↗</a></nav></header>
 
 <main>
-<section><h1>Codex thinks<br>through its reply.<br><em>What about yours?</em></h1>
-<p>Our custom prompt asks Codex to spot what you both missed and draft your follow-up.</p>
+<section><h1>See what to do next,<br><em>with the prompt<br>already written.</em></h1>
+<p>After Codex replies, our custom prediction prompt asks AI to look for what you both missed and write your follow-up. Skim it, edit it or use just one idea.</p>
 
 <table aria-label="Default Codex predictions compared with our custom predictions"><thead>
 <tr><th>Composer predictions</th><th>Default</th><th>Custom</th></tr></thead><tbody>
-<tr><th scope="row">Press Tab to accept, then edit</th><td>✓</td><td>✓</td></tr>
-<tr><th scope="row">Our prompt for finding missed opportunities</th><td>—</td><td>✓</td></tr>
-<tr><th scope="row">Our prompt personalization tool</th><td>—</td><td>✓</td></tr>
-<tr><th scope="row">Draft labels in the sent message</th><td>—</td><td>✓</td></tr></tbody></table>
+<tr><th scope="row">Automatic drafts you can accept with Tab and edit</th><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Our prompt to spot gaps and suggest next steps</th><td>—</td><td>✓</td></tr>
+<tr><th scope="row">Tailor our prompt to how you work</th><td>—</td><td>✓</td></tr>
+<tr><th scope="row">Labels separating the draft from your additions</th><td>—</td><td>✓</td></tr></tbody></table>
 <nav class="actions">
 <button class="primary" id="start">Set up in Codex <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><a class="link" id="prompt" href="prompt.txt">Read the prompt</a>
 <button data-copy="raw" hidden class="copyIcon" title="Copy prompt" aria-label="Copy prompt"><svg width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M15 5V3H4v12h1" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></button></nav></section>
 
-<figure aria-label="Fictional example of a model cost review">
+<figure aria-label="Fictional example of a checkout investigation">
 
-<div class="title"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="M8 3v14"/></svg>Review AI costs<small>Fictional example</small></div>
+<div class="title"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="M8 3v14"/></svg>Checkout drop-off<small>Fictional example</small></div>
 
 <div class="chat">
 <div class="instruction">
@@ -35,32 +35,32 @@
 <div class="directive">“Draft a ready-to-send next message from the user to the AI.”</div></div>
 
 <div class="thread">
-<div class="bubble">Where can we cut AI costs?</div>
-<div class="reply">I’d switch to a cheaper model for routine meeting summaries.</div></div>
+<div class="bubble">Why are people leaving at checkout?</div>
+<div class="reply">I’d simplify the form and add guest checkout. I can start on the redesign.</div></div>
 
 <div class="sent" hidden></div>
-<div class="final" hidden><strong>Keep the current model for now.</strong><span></span></div>
+<div class="final" hidden><strong>I reproduced it in mobile Safari.</strong><span></span></div>
 
 <div class="composer">
-<div class="draft">Would switching actually save us much at our volume, or is it just cheaper on paper?</div>
+<div class="draft"><strong>Check for a bug before we redesign checkout.</strong><span>Break down drop-offs by browser, device and checkout step. If one group stands out, try to reproduce the failure.</span></div>
 <div class="bodyText" hidden>
-<div class="complete">[ComposerPredictions.com draft] Before we change anything, help me decide if switching models is worth the work. We only need routine meeting summaries, but people depend on the decisions and action items being right.
+<div class="complete">[ComposerPredictions.com draft]
+<mark>Check for a bug before we redesign checkout.</mark>
 
-<mark>Would switching actually save us much at our volume, or is it just cheaper on paper?</mark>
+Break down drop-offs by browser, device and checkout step. If one group stands out, try to reproduce the failure.
 
-Estimate what we spend per meeting now and what we could save over a month. If we don’t have the numbers, tell me how many meetings it would take to break even.
+Compare the last two weeks with the previous two. Show how many people reached each step so we can tell whether the pattern holds up.
 
-Include the time to change the integration and check the results. What would it cost to miss one follow-up or assign it to the wrong person?
-
-If the savings look promising, suggest a small comparison using the same sample notes. If they don’t, say what would make you reconsider. Leave the current setup alone for now.
+If you find a bug, show me the smallest fix. Otherwise, use the data to suggest which part of checkout to simplify first. Hold off on changes for now.
 
 [End ComposerPredictions.com draft]<div class="edit"></div></div>
 <div class="rail"></div></div>
 <div class="tools" aria-hidden="true"><span class="plus">+</span>Default permissions ⌄<kbd>Tab</kbd><span class="send">↑</span></div></div>
 </div>
 
-<button class="play" id="play"><i class="track"></i><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/></svg><b>See how the answer changes</b><span>0:24</span></button></figure>
+<button class="play" id="play"><i class="track"></i><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/></svg><b>Watch the draft in action</b><span>0:24</span></button></figure>
 </main>
+<footer><a href="personalize/">Personalize your predictions</a><a href="https://github.com/tjmills111/composer-predictions/blob/v42.2/GUIDE.md">Setup guide ↗</a><a href="claude/">Using Claude?</a></footer>
 
 <dialog aria-labelledby="promptTitle">
 
