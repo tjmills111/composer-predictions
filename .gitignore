@@ -53,3 +53,5 @@
 !/docs/prompts/index.html
 !/docs/prompts/library.css
 !/docs/prompts/library.mjs
+!/tools/board.mjs
+!/tools/wrangler.jsonc

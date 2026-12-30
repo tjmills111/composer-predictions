@@ -22,7 +22,7 @@ test('both landing pages show the consequence and route to the matching setup',(
       assert.match(html,/Your custom prompt to spot gaps and suggest next steps/);
       assert.match(html,/id="instruction".*?Check for a simpler explanation/);
       assert.match(html,/data-mode="1">Plan a test/);
-      assert.match(html,/issues\/new\?title=/);
+      assert.match(html,/href="prompts\/#discussion"/);
     } else {
       assert.match(html,/Keep A\.[\s\S]*200 signups[\s\S]*paying customers\?[\s\S]*switch to B[\s\S]*18 paying customers[\s\S]*Fictional/);
     }

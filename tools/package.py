@@ -14,7 +14,7 @@ docs/prompts/index.html docs/prompts/library.css docs/prompts/library.mjs tests/
 docs/.nojekyll docs/CNAME docs/index.html docs/mark.svg docs/prompt.txt
 docs/site.css docs/site.js docs/robots.txt docs/sitemap.xml
 skills/prompt-predictor/SKILL.md skills/prompt-predictor/prompt.txt
-tests/predictor.test.mjs tools/package.py tools/check_build.py windows/Activate.ps1 windows/Manage.ps1
+tests/predictor.test.mjs tools/package.py tools/check_build.py tools/board.mjs tools/wrangler.jsonc windows/Activate.ps1 windows/Manage.ps1
 windows/README.md windows/bindings.mjs windows/policy.mjs windows/profile.mjs
 windows/sampler.mjs windows/session.mjs
 claude/.claude-plugin/plugin.json claude/hooks/register.mjs claude/hooks/hooks.json

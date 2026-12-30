@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://board.composerpredictions.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Prompt library · ComposerPredictions.com</title>
-<meta name="description" content="Find and share custom instructions for Codex predictions. Browse starter prompts and community contributions.">
+<meta name="description" content="Read and copy Tyler’s full prediction prompt for Codex and Claude Code. Discuss what you would change.">
 <link rel="canonical" href="https://composerpredictions.com/prompts/">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="library.css">
@@ -16,17 +16,29 @@
 <header><a href="../"><img src="../mark.svg" width="30" alt="">ComposerPredictions.com</a><a href="../personalize/">Personalize →</a></header>
 <main>
 <h1>Prompt library</h1>
-<p>Find an instruction you’d like your predictions to follow. Copy it into a test chat and ask Codex to draft your next message using it.</p>
-<div class="controls">
-<input type="search" aria-label="Search prompts" placeholder="Search by topic, prompt or author" autocomplete="off">
-<a class="cta" href="https://github.com/tjmills111/composer-predictions/issues/new?title=%5BPrompt%5D%20&amp;body=%3C!--%20composer-prediction%3A1%20--%3E%0A%3C!--%20Add%20a%20short%20name%20after%20%5BPrompt%5D%20in%20the%20title.%20Paste%20only%20your%20prediction%20prompt%20below.%20This%20is%20public.%20Leave%20out%20chats%2C%20personal%20details%20and%20credentials.%20--%3E%0A%0A">Share a prompt ↗</a>
-</div>
-<p class="hint">To share, add a title after <strong>[Prompt]</strong> and paste your prompt on GitHub. Posts are public. Leave out private details.</p>
-<details><summary>How do I use a prompt for automatic predictions?</summary>
-<p>Review community submissions before using them. For the Windows launcher, pick a short instruction and <a href="../personalize/">try it as a preference</a>. Your preferences supplement the included prompt and can total up to 1,024 bytes. Restart with the shortcut after saving. Copying a prompt here changes nothing in Codex.</p></details>
+<article id="practical-judgment">
+<div class="by"><span>By Tyler Mills · v42</span><span>Codex &amp; Claude Code</span></div>
+<h2>Practical judgment</h2>
+<p>This prompt asks the AI to spot gaps in the conversation and draft your next message while leaving unresolved decisions to you.</p>
+<div class="actions"><button id="copy" disabled>Copy full prompt</button><a href="../prompt.txt">Open as text ↗</a></div>
+<details><summary>Read the full prompt</summary><pre id="prompt" tabindex="0">Loading…</pre></details>
+<p class="hint">This is the full prompt included in both setups. It asks for a JSON response. It’s already installed if you use the current release.</p>
+<div class="actions"><a href="../#auto">Set up in Codex →</a><a href="../claude/">Set up in Claude Code →</a></div>
+</article>
+<section id="discussion">
+<h2>Discussion</h2>
+<p>What would you change? Share a version you’ve tried or ask a question.</p>
+<form>
+<input name="author" aria-label="Display name" placeholder="Your name" required maxlength="48" autocomplete="nickname">
+<div id="context" hidden><span></span> <button type="button">Cancel reply</button></div>
+<textarea name="body" required maxlength="24000" rows="4" aria-label="Message" placeholder="Write a comment or paste your full prompt…"></textarea>
+<div class="controls"><span class="hint">Public · No account needed. Leave out private details.</span><button class="cta">Post</button></div>
+</form>
 <div id="feed" role="status"></div>
-<div id="cards"></div>
-<noscript>Enable JavaScript to search and copy prompts here.</noscript>
+<div id="threads"></div>
+<button id="more" hidden>Older discussions ↓</button>
+</section>
+<noscript>Enable JavaScript to copy the prompt or join the discussion.</noscript>
 </main>
-<footer><a href="https://github.com/tjmills111/composer-predictions/issues?q=is%3Aissue%20is%3Aopen%20in%3Atitle%20%22%5BPrompt%5D%22">Browse submissions on GitHub ↗</a><a href="../#setup">Set up in Codex →</a></footer>
+<footer><a href="../">← ComposerPredictions.com</a><a href="../personalize/">Personalize your predictions →</a></footer>
 </body></html>
