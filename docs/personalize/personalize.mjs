@@ -18,7 +18,7 @@ const modes = {
     name:'Codex on Windows',
     support:'The Windows launcher can use this preference after you save it locally and restart. This page changes nothing on your PC.',
     apply:'If I want it saved for an existing ComposerPredictions.com Windows installation, show me how to back up %LOCALAPPDATA%\\ComposerPredictions\\preferences.txt, preserve existing preferences and save the approved text there as UTF-8 within 1,024 bytes total. Explain how to restart with the dedicated shortcut, check a new draft and undo the change. Wait for separate approval before any file action.',
-    url:'https://github.com/tjmills111/composer-predictions/blob/v42.2/windows/README.md#preferences',
+    url:'https://github.com/tjmills111/composer-predictions/blob/v42.3/windows/README.md#preferences',
     usage:'Copy just the agreed wording into the Windows preference file, or ask Codex to help after review. Keep a backup. Fully quit ChatGPT and reopen it with the custom shortcut. To undo, restore your backup or move the new file aside, then relaunch.'
   },
   claude: {

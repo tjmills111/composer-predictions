@@ -47,9 +47,10 @@ test('optional instructions stay identical on the site and in the first-use guid
 test('automatic setup comes first and the raw prompt is readable without a download',()=>{
   const html=source('docs/index.html'), readme=source('README.md');
   const setup=html.match(/<pre id="autoText">(.+?)<\/pre>/)[1];
-  const version=source('windows/Manage.ps1').match(/app\.Version -ne '([\d.]+)'/)[1];
+  const versions=Object.keys(JSON.parse(source('windows/builds.json')));
+  assert.ok(versions.length);
   assert.ok(readme.includes(setup));
-  assert.ok(setup.includes(version));
+  for(const version of versions)assert.ok(setup.includes(version));
   assert.match(setup,/Plan mode off/);
   assert.match(html,/data-copy="autoText"[\s\S]*data-copy="skillText"/);
   assert.match(readme,/## Automatic drafts on Windows[\s\S]*## Install the skill/);

@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "v42.2"
+VERSION = "v42.3"
 FILES = """
 .gitattributes .gitignore LICENSE README.md MAINTAINING.md GUIDE.md
 docs/home.css docs/home.js
@@ -15,7 +15,7 @@ docs/.nojekyll docs/CNAME docs/index.html docs/mark.svg docs/prompt.txt
 docs/site.css docs/site.js docs/robots.txt docs/sitemap.xml
 skills/prompt-predictor/SKILL.md skills/prompt-predictor/prompt.txt
 tests/predictor.test.mjs tools/package.py tools/check_build.py tools/board.mjs tools/wrangler.jsonc windows/Activate.ps1 windows/Manage.ps1
-windows/README.md windows/bindings.mjs windows/policy.mjs windows/profile.mjs
+windows/README.md windows/builds.json windows/bindings.mjs windows/policy.mjs windows/profile.mjs
 windows/sampler.mjs windows/session.mjs
 claude/.claude-plugin/plugin.json claude/hooks/register.mjs claude/hooks/hooks.json
 claude/prompt-predictor/SKILL.md claude/README.md docs/claude/index.html
@@ -31,6 +31,7 @@ def git(*args):
 
 def build():
     paths = git("ls-tree", "-r", "--name-only", "HEAD").decode().splitlines()
+    paths.remove(".github/workflows/windows-build.yml")  # repository only
     if sorted(paths) != sorted(FILES):
         raise ValueError("Review unexpected paths: " + repr(set(paths) ^ set(FILES)))
     if git("status", "--porcelain"):

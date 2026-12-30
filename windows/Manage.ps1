@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([ValidateSet('Check','Install','Launch','Status','Remove')][string]$Action='Check')
+param([ValidateSet('CheckBuild','Check','Install','Launch','Status','Remove')][string]$Action='Check')
 $ErrorActionPreference='Stop'
 $programs=[Environment]::GetFolderPath('Programs')
 $link=Join-Path $programs 'ChatGPT with ComposerPredictions.com.lnk'
@@ -24,7 +24,7 @@ function Test-LocalListener {
   return $true
 }
 try {
-  $shortcut=Get-VerifiedShortcut
+  if($Action -ne 'CheckBuild'){$shortcut=Get-VerifiedShortcut}
   if($Action -eq 'Remove'){
     if(Get-Process ChatGPT -ErrorAction SilentlyContinue){throw 'Fully quit ChatGPT first.'}
     if($shortcut){Remove-Item -LiteralPath $link}
@@ -41,16 +41,26 @@ try {
       $app.SignatureKind -ne 'Store' -or $app.IsDevelopmentMode){
     throw 'Unrecognized package or architecture. Use normal ChatGPT and check ComposerPredictions.com for supported builds.'
   }
-  if([string]$app.Version -ne '26.1218.6710.0'){
-    throw "This release covers ChatGPT 26.1218.6710.0 (x64). Found $($app.Version). Open ChatGPT normally and check ComposerPredictions.com for updates. Do not downgrade."
+  $builds=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'builds.json') -Raw | ConvertFrom-Json
+  $version=[string]$app.Version
+  $expected=$builds.PSObject.Properties[$version].Value
+  if(!$expected){
+    throw "ChatGPT $version is not reviewed in this release. Open ChatGPT normally. Keep your shortcut and preferences. Check https://composerpredictions.com/#auto for a compatible release. Do not downgrade."
   }
+  $manifest=Get-AppxPackageManifest -Package $app.PackageFullName
+  $main=@($manifest.Package.Applications.Application | Where-Object {$_.Id -ceq 'App'})
+  if($main.Count -ne 1 -or ($main[0].Executable -replace '\\','/') -ine 'app/ChatGPT.exe' -or
+      $main[0].EntryPoint -cne 'Windows.FullTrustApplication'){throw 'Unexpected app activation target.'}
   $res=Join-Path $app.InstallLocation 'app\resources'
   $node=Join-Path $res 'cua_node\bin\node.exe'
-  $hash=(Get-FileHash -LiteralPath (Join-Path $res 'webview.asar') -Algorithm SHA256).Hash
-  if($hash -ne '8E54ADC3B708EADDA820E26873107B793E1C56575CD3CF5752722A67459699F0' -or
-     (Get-FileHash -LiteralPath $node -Algorithm SHA256).Hash -ne '27B8025DB4993EECA2E1733D6A269EAC14AFC62F8153366F45BF0E28EDD1C4DA' -or
-     (Get-FileHash -LiteralPath (Join-Path $app.InstallLocation 'app\ChatGPT.exe') -Algorithm SHA256).Hash -ne '213E9F9D4ED7AEF6BE06B202E2744950180B738FC3E5D5F1F0E463C344FBC008'){
+  if((Get-FileHash -LiteralPath (Join-Path $res 'webview.asar') -Algorithm SHA256).Hash -ne $expected.webview -or
+     (Get-FileHash -LiteralPath $node -Algorithm SHA256).Hash -ne $expected.node -or
+     (Get-FileHash -LiteralPath (Join-Path $app.InstallLocation 'app\ChatGPT.exe') -Algorithm SHA256).Hash -ne $expected.app){
     throw 'App files differ from the reviewed build. Open ChatGPT normally and check ComposerPredictions.com for updates.'
+  }
+  if($Action -eq 'CheckBuild'){
+    "Matched ChatGPT $version and its reviewed files. Setup, account access and visible drafts are untested."
+    return
   }
   $entry=Join-Path $PSScriptRoot 'session.mjs'
   & $node $entry Check

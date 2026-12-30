@@ -55,3 +55,7 @@
 !/docs/prompts/library.mjs
 !/tools/board.mjs
 !/tools/wrangler.jsonc
+!/windows/builds.json
+!/.github/
+!/.github/workflows/
+!/.github/workflows/windows-build.yml
